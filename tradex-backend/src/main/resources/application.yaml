@@ -1,0 +1,78 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: tradex-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tradex_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+
+  data:
+    redis:
+      host: redis
+      port: ${REDIS_PORT:6379}
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+tradex:
+  jwt:
+    secret: ${JWT_SECRET:}
+
+    access-token-expiration-ms: 900000
+
+    refresh-token-expiration-ms: 604800000
+
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:no-reply@tradex.local}
+
+  otp:
+    expiration-minutes: ${OTP_EXPIRATION_MINUTES:10}
+    resend-cooldown-seconds: ${OTP_RESEND_COOLDOWN_SECONDS:60}
+    max-attempts: ${OTP_MAX_ATTEMPTS:5}
+
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+
+  recaptcha:
+    enabled: ${RECAPTCHA_ENABLED:false}
+    site-key: ${RECAPTCHA_SITE_KEY:}
+    secret-key: ${RECAPTCHA_SECRET_KEY:}
+    min-score: ${RECAPTCHA_MIN_SCORE:0.5}
+    verify-url: https://www.google.com/recaptcha/api/siteverify
+
+  market:
+    simulation:
+      enabled: ${MARKET_SIMULATION_ENABLED:true}
+
+
+  ai:
+    python-adk:
+      url: ${PYTHON_ADK_URL:http://localhost:8000}

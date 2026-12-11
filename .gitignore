@@ -1,0 +1,38 @@
+# Environment & secrets (NEVER push!)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Java / Maven / IntelliJ (tradex-backend)
+target/
+**/target/
+.idea/
+**/.idea/
+*.iml
+
+# Python (tradex-ai-python)
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# React / Node / TypeScript (tradex-frontend)
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Editor / OS / Logs
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
