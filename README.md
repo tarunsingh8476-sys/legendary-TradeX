@@ -1,30 +1,28 @@
 # TradeX — Simulated Stock Paper-Trading Platform
 
-Everything for TradeX is now organized in one unified workspace:
+**TradeX** is a full-stack simulated stock paper-trading platform inspired by Zerodha Kite, built for practicing equity trading, order management, portfolio analytics, and AI-assisted market research using virtual money (`₹1,00,000` starter balance).
 
-```text
-tradex/
-├── docker-compose.yml     <-- Launches PostgreSQL, Redis, Java Spring Boot & Python ADK together
-├── tradex-backend/        <-- Core Modular Monolith (Java 21 + Spring Boot 3.3.4, port 8080)
-├── tradex-ai-python/      <-- Google ADK Agentic AI Sidecar (Python + FastAPI, port 8000)
-└── tradex-frontend/       <-- React + TypeScript + Tailwind CSS UI (port 5173)
-```
+> **Note:** All stock prices, wallet balances, orders, and trades in TradeX are simulated for educational and demonstration purposes. No real money or real brokerage transactions are involved.
 
-## How the Unified Backend Works
+---
 
-* **Single Entry Point (`http://localhost:8080`)**: The frontend and Postman only talk to Spring Boot on port `8080`.
-* **Python Google ADK AI Gateway (`/api/ai/**`)**:
-  - Spring Boot forwards all `/api/ai/**` requests (chat, SSE streaming, and conversation history) directly to `tradex-ai-python` (`port 8000`) via `PythonAdkBridgeService`.
-  - Run both `tradex-backend` (`8080`) and `tradex-ai-python` (`8000`) so AI endpoints are active.
+## Tech Stack
 
-## Option 1: Run Entire Backend Stack with Docker Compose
-```powershell
-cd C:\Users\Tarun\.gemini\antigravity\scratch\tradex
-docker compose up --build
-```
+- **Backend:** Java 21, Spring Boot 3.3.4, Spring Web, Spring Data JPA, Hibernate, Spring Security, Spring Validation, Spring Mail, Spring Cache, Spring Data Redis, Spring WebSocket (STOMP), JJWT, OAuth2 JOSE
+- **Database:** PostgreSQL 16
+- **Caching & Messaging:** Redis 7 (Cache-Aside & Pub/Sub)
+- **AI Sidecar:** Python 3.11+, FastAPI, Google Agent Development Kit (`google-adk`), Gemini API
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Axios, React Router
+- **Containerization:** Docker, Docker Compose
 
-## Option 2: Run Manually (IntelliJ + VS Code)
-1. **PostgreSQL & Redis**: Ensure Postgres (`tradex_db`) and Redis (`6379`) are running.
-2. **Java Backend (IntelliJ IDEA)**: Open `tradex/tradex-backend` and run `TradeXApplication` (`8080`).
-3. **Python Google ADK Agent (VS Code)**: Open `tradex/tradex-ai-python` and run `uvicorn app.main:app --reload --port 8000`.
-4. **React Frontend**: Open `tradex/tradex-frontend` and run `npm run dev` (`5173`).
+---
+
+## How Each Technology Is Used in TradeX
+
+- **Spring Boot (Modular Monolith Backend):** Powers the core REST APIs across authentication, simulated stock market, watchlists, virtual wallet, trading engine, holdings/portfolio P&L, immutable audit ledger, and role-based admin management.
+- **PostgreSQL & Hibernate JPA (Financial Consistency & Concurrency):** Serves as the single source of truth for users, wallets, holdings, orders, trades, and double-entry ledger records. Uses `BigDecimal` precision, optimistic (`@Version`) and pessimistic (`PESSIMISTIC_WRITE`) locking, transactional ledger enforcement (`Propagation.MANDATORY`), and database-enforced `Idempotency-Key` uniqueness to prevent double-spending and duplicate orders under concurrent requests.
+- **Spring Security, JWT, Email OTP, Google OAuth & reCAPTCHA v3:** Secures endpoints using stateless JWT access and refresh tokens, BCrypt password hashing, `ROLE_USER`/`ROLE_ADMIN` authorization, anti-IDOR resource-ownership checks, 6-digit email OTP verification (with brute-force lockout and resend cooldown), cryptographic Google ID Token login/signup via JWKS, and invisible Google reCAPTCHA v3 score/action validation.
+- **Redis & STOMP WebSockets (Caching & Real-Time Updates):** Implements Cache-Aside (`@Cacheable`) with TTLs and `@CacheEvict` invalidation for stock details and user watchlists. Uses a scheduled market simulator (`@Scheduled`) and Spring application events to match pending limit orders and publish price ticks via Redis Pub/Sub to WebSocket/STOMP subscribers (`/topic/market-ticks` and `/topic/trades`).
+- **Python FastAPI + Google ADK (Read-Only AI Assistant):** Runs as an isolated AI sidecar behind Spring Boot (`/api/ai/**`) with Server-Sent Events (SSE) streaming. Verifies the caller's Spring Boot JWT and delegates read-only tools via ADK `ToolContext` to analyze stocks, holdings, portfolio P&L, and order history without exposing write or trading actions.
+- **React, TypeScript & Tailwind CSS (Frontend):** Provides the landing page, registration with 6-digit email OTP verification, login, Google Sign-In/Sign-Up UI, invisible reCAPTCHA v3 integration, Axios JWT/refresh-token handling, and protected dashboard routing.
+- **Docker & Docker Compose:** Packages the Spring Boot backend (multi-stage Maven/JRE build) and Python AI service alongside PostgreSQL and Redis with healthchecks and service networking.
