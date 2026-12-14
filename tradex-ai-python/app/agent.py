@@ -186,6 +186,11 @@ async def run_agent_chat(
         }
 
 
+def _format_sse_data(text: str) -> str:
+    lines = text.splitlines() or [""]
+    return "".join(f"data: {line}\n" for line in lines) + "\n"
+
+
 async def stream_agent_chat(
     user_email: str,
     auth_header: str,
@@ -197,29 +202,35 @@ async def stream_agent_chat(
     if not settings.is_live_llm_configured:
         reply, _ = _run_offline_demo(auth_header, user_message)
         memory_store.append_turn(conv.conversation_id, user_message, reply)
-        yield f"data: {reply}\n\n"
+        yield _format_sse_data(reply)
         return
 
-    await _ensure_adk_session(user_email, conv.conversation_id, auth_header)
-    content = types.Content(
-        role="user",
-        parts=[types.Part.from_text(text=user_message)],
-    )
+    try:
+        await _ensure_adk_session(user_email, conv.conversation_id, auth_header)
+        content = types.Content(
+            role="user",
+            parts=[types.Part.from_text(text=user_message)],
+        )
 
-    collected_parts: List[str] = []
-    async for event in runner.run_async(
-        user_id=user_email,
-        session_id=conv.conversation_id,
-        new_message=content,
-    ):
-        if event.content and event.content.parts:
-            text_chunk = "".join(
-                part.text for part in event.content.parts if getattr(part, "text", None)
-            )
-            if text_chunk and event.is_final_response():
-                collected_parts.append(text_chunk)
-                yield f"data: {text_chunk}\n\n"
+        collected_parts: List[str] = []
+        async for event in runner.run_async(
+            user_id=user_email,
+            session_id=conv.conversation_id,
+            new_message=content,
+        ):
+            if event.content and event.content.parts:
+                text_chunk = "".join(
+                    part.text for part in event.content.parts if getattr(part, "text", None)
+                )
+                if text_chunk and event.is_final_response():
+                    collected_parts.append(text_chunk)
+                    yield _format_sse_data(text_chunk)
 
-    full_reply = "".join(collected_parts)
-    if full_reply:
-        memory_store.append_turn(conv.conversation_id, user_message, full_reply)
+        full_reply = "".join(collected_parts)
+        if full_reply:
+            memory_store.append_turn(conv.conversation_id, user_message, full_reply)
+    except Exception as exc:
+        fallback_reply, _ = _run_offline_demo(auth_header, user_message)
+        combined = f"{fallback_reply}\n\n*(Note: Live Google ADK Gemini stream failed: {exc})*"
+        memory_store.append_turn(conv.conversation_id, user_message, combined)
+        yield _format_sse_data(combined)
