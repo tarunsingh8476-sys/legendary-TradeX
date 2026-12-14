@@ -49,6 +49,7 @@ services:
       MAIL_USERNAME: ${MAIL_USERNAME:-}
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-no-reply@tradex.local}
+      OTP_REQUIRED: ${OTP_REQUIRED:-false}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       RECAPTCHA_ENABLED: ${RECAPTCHA_ENABLED:-false}
       RECAPTCHA_SITE_KEY: ${RECAPTCHA_SITE_KEY:-}
@@ -66,8 +67,9 @@ services:
       - tradex-backend
     environment:
       TRADEX_BACKEND_URL: http://tradex-backend:8080
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-demo-key-not-configured}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GOOGLE_GENAI_USE_VERTEXAI: ${GOOGLE_GENAI_USE_VERTEXAI:-}
       PORT: 8000
     ports:
       - "8000:8000"

@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from app.agent import run_agent_chat, stream_agent_chat
+from app.config import settings
 from app.memory import memory_store
 from app.schemas import (
     ChatRequest,
@@ -31,10 +32,21 @@ app.add_middleware(
 
 @app.get("/health")
 async def health():
+    provider_mode = (
+        "vertex-ai"
+        if settings.use_vertexai
+        else ("gemini-api" if settings.is_live_llm_configured else "demo-mode")
+    )
     return {
         "success": True,
         "message": "TradeX Python Google ADK Agentic AI Service is running",
-        "data": {"status": "UP", "engine": "FastAPI + Google ADK"},
+        "data": {
+            "status": "UP",
+            "engine": "FastAPI + Google ADK",
+            "model": settings.gemini_model,
+            "liveLlmConfigured": settings.is_live_llm_configured,
+            "providerMode": provider_mode,
+        },
     }
 
 

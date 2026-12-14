@@ -1,8 +1,8 @@
 # TradeX — Simulated Stock Paper-Trading Platform
 
-**TradeX** is a full-stack simulated stock paper-trading platform inspired by Zerodha Kite, built for practicing equity trading, order management, portfolio analytics, and AI-assisted market research using virtual money (`₹1,00,000` starter balance).
+**TradeX** is a full-stack simulated stock paper-trading platform, built for practicing equity trading, order management, portfolio analytics, and AI-assisted market research using virtual money (`₹1,00,000` starter balance).
 
-> **Note:** All stock prices, wallet balances, orders, and trades in TradeX are simulated for educational and demonstration purposes. No real money or real brokerage transactions are involved.
+ All stock prices, wallet balances, orders, and trades in TradeX are simulated for educational and demonstration purposes. No real money or real brokerage transactions are involved.
 
 ---
 
@@ -21,7 +21,7 @@
 
 - **Spring Boot (Modular Monolith Backend):** Powers the core REST APIs across authentication, simulated stock market, watchlists, virtual wallet, trading engine, holdings/portfolio P&L, immutable audit ledger, and role-based admin management.
 - **PostgreSQL & Hibernate JPA (Financial Consistency & Concurrency):** Serves as the single source of truth for users, wallets, holdings, orders, trades, and double-entry ledger records. Uses `BigDecimal` precision, optimistic (`@Version`) and pessimistic (`PESSIMISTIC_WRITE`) locking, transactional ledger enforcement (`Propagation.MANDATORY`), and database-enforced `Idempotency-Key` uniqueness to prevent double-spending and duplicate orders under concurrent requests.
-- **Spring Security, JWT, Email OTP, Google OAuth & reCAPTCHA v3:** Secures endpoints using stateless JWT access and refresh tokens, BCrypt password hashing, `ROLE_USER`/`ROLE_ADMIN` authorization, anti-IDOR resource-ownership checks, 6-digit email OTP verification (with brute-force lockout and resend cooldown), cryptographic Google ID Token login/signup via JWKS, and invisible Google reCAPTCHA v3 score/action validation.
+- **Spring Security, JWT, Email OTP, Google OAuth & reCAPTCHA v3:** Secures endpoints using stateless JWT access and refresh tokens, BCrypt password hashing, `ROLE_USER`/`ROLE_ADMIN` authorization, anti-IDOR resource-ownership checks, optional 6-digit email OTP verification (with brute-force lockout and resend cooldown), cryptographic Google ID Token login/signup via JWKS, and invisible Google reCAPTCHA v3 score/action validation.
 - **Redis & STOMP WebSockets (Caching & Real-Time Updates):** Implements Cache-Aside (`@Cacheable`) with TTLs and `@CacheEvict` invalidation for stock details and user watchlists. Uses a scheduled market simulator (`@Scheduled`) and Spring application events to match pending limit orders and publish price ticks via Redis Pub/Sub to WebSocket/STOMP subscribers (`/topic/market-ticks` and `/topic/trades`).
 - **Python FastAPI + Google ADK (Read-Only AI Assistant):** Runs as an isolated AI sidecar behind Spring Boot (`/api/ai/**`) with Server-Sent Events (SSE) streaming. Verifies the caller's Spring Boot JWT and delegates read-only tools via ADK `ToolContext` to analyze stocks, holdings, portfolio P&L, and order history without exposing write or trading actions.
 - **React, TypeScript & Tailwind CSS (Frontend):** Provides the landing page, registration with 6-digit email OTP verification, login, Google Sign-In/Sign-Up UI, invisible reCAPTCHA v3 integration, Axios JWT/refresh-token handling, and protected dashboard routing.

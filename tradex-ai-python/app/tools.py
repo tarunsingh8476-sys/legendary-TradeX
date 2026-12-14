@@ -8,7 +8,7 @@ def _track_tool(tool_context: ToolContext, name: str) -> None:
     used = tool_context.state.get("tools_used")
     if isinstance(used, list):
         if name not in used:
-            used.append(name)
+            tool_context.state["tools_used"] = [*used, name]
     else:
         tool_context.state["tools_used"] = [name]
 
