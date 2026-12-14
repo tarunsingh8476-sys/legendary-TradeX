@@ -1,0 +1,248 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AlertCircle, CheckCircle2, KeyRound, Loader2 } from 'lucide-react';
+import { extractErrorMessage } from '../api/client';
+import { orderApi, walletApi } from '../api/services';
+import { useMarket } from '../context/MarketContext';
+import type { Order, OrderSide, OrderType, Stock, Wallet } from '../types/api';
+import { createIdempotencyKey, formatINR } from '../utils/format';
+
+interface OrderTicketProps {
+  stock: Stock;
+  initialSide?: OrderSide;
+  onSuccess?: (order: Order) => void;
+}
+
+export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTicketProps) {
+  const { notify, bumpTradeRevision } = useMarket();
+
+  const [side, setSide] = useState<OrderSide>(initialSide);
+  const [type, setType] = useState<OrderType>('MARKET');
+  const [quantity, setQuantity] = useState<string>('1');
+  const [limitPrice, setLimitPrice] = useState<string>(String(stock.currentPrice));
+  const [wallet, setWallet] = useState<Wallet | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [resultOrder, setResultOrder] = useState<Order | null>(null);
+
+  const idempotencyKeyRef = useRef<string>(createIdempotencyKey());
+
+  useEffect(() => {
+    setSide(initialSide);
+  }, [initialSide]);
+
+  useEffect(() => {
+    setLimitPrice(String(stock.currentPrice));
+  }, [stock.symbol]);
+
+  useEffect(() => {
+    walletApi.getWallet().then(setWallet).catch(() => {});
+  }, []);
+
+  const qtyNum = Math.max(0, parseInt(quantity, 10) || 0);
+  const effectivePrice = type === 'LIMIT' ? Math.max(0, Number(limitPrice) || 0) : Number(stock.currentPrice);
+  const estimatedTotal = qtyNum * effectivePrice;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setResultOrder(null);
+
+    if (qtyNum < 1 || qtyNum > 100000) {
+      setError('Quantity must be between 1 and 1,00,000 shares.');
+      return;
+    }
+    if (type === 'LIMIT' && effectivePrice <= 0) {
+      setError('Limit price must be greater than zero.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const order = await orderApi.placeOrder(
+        {
+          stockSymbol: stock.symbol,
+          type,
+          side,
+          quantity: qtyNum,
+          ...(type === 'LIMIT' ? { price: effectivePrice } : {}),
+        },
+        idempotencyKeyRef.current
+      );
+
+      setResultOrder(order);
+      idempotencyKeyRef.current = createIdempotencyKey();
+      bumpTradeRevision();
+      walletApi.getWallet().then(setWallet).catch(() => {});
+
+      if (order.status === 'REJECTED') {
+        notify(
+          `Order Rejected (${order.orderNumber})`,
+          order.rejectionReason || `${side} ${qtyNum} ${stock.symbol} was rejected.`,
+          'warning'
+        );
+      } else {
+        notify(
+          `Order ${order.status}: ${order.orderNumber}`,
+          `${side} ${qtyNum} ${stock.symbol} (${type}) @ ${formatINR(order.executionPrice ?? order.price)}`,
+          order.status === 'COMPLETED' ? 'success' : 'info'
+        );
+      }
+
+      onSuccess?.(order);
+    } catch (err) {
+      setError(extractErrorMessage(err, 'Failed to place order.'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const isBuy = side === 'BUY';
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex items-center justify-between">
+        <div>
+          <h3 className="text-base font-bold text-slate-900">{stock.symbol}</h3>
+          <p className="text-xs text-slate-500">Live simulated quote: {formatINR(stock.currentPrice)}</p>
+        </div>
+        <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600">
+          SIMULATED
+        </span>
+      </div>
+
+      <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+        <button
+          type="button"
+          onClick={() => {
+            setSide('BUY');
+            setResultOrder(null);
+            setError(null);
+          }}
+          className={`rounded-lg py-2 text-sm font-semibold transition ${
+            isBuy ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          BUY
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setSide('SELL');
+            setResultOrder(null);
+            setError(null);
+          }}
+          className={`rounded-lg py-2 text-sm font-semibold transition ${
+            !isBuy ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          SELL
+        </button>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-3.5">
+        <div className="grid grid-cols-2 gap-2">
+          {(['MARKET', 'LIMIT'] as OrderType[]).map((orderType) => (
+            <button
+              key={orderType}
+              type="button"
+              onClick={() => setType(orderType)}
+              className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+                type === orderType
+                  ? 'border-orange-500 bg-orange-50 text-orange-700'
+                  : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              {orderType} ORDER
+            </button>
+          ))}
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-slate-700">Quantity (Shares)</label>
+          <input
+            type="number"
+            min={1}
+            max={100000}
+            value={quantity}
+            onChange={(e) => setQuantity(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-medium text-slate-700">
+            {type === 'MARKET' ? 'Market Price (Current Simulated)' : 'Limit Target Price (₹)'}
+          </label>
+          <input
+            type="number"
+            step="0.05"
+            min="0.05"
+            disabled={type === 'MARKET'}
+            value={type === 'MARKET' ? stock.currentPrice : limitPrice}
+            onChange={(e) => setLimitPrice(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 disabled:bg-slate-100 disabled:text-slate-500 focus:border-orange-500 focus:outline-none"
+          />
+        </div>
+
+        <div className="rounded-xl bg-slate-50 p-3 text-xs space-y-1.5">
+          <div className="flex justify-between text-slate-600">
+            <span>Estimated Order Value</span>
+            <span className="font-bold text-slate-900">{formatINR(estimatedTotal)}</span>
+          </div>
+          {wallet && (
+            <div className="flex justify-between text-slate-600">
+              <span>Available Virtual Cash</span>
+              <span className="font-semibold text-emerald-700">{formatINR(wallet.availableBalance)}</span>
+            </div>
+          )}
+          <div className="flex items-center gap-1 pt-1 text-[10px] text-slate-400">
+            <KeyRound className="h-3 w-3 shrink-0" />
+            <span className="truncate">Idempotency-Key: {idempotencyKeyRef.current}</span>
+          </div>
+        </div>
+
+        {error && (
+          <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-700">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {resultOrder && (
+          <div
+            className={`flex items-start gap-2 rounded-lg border p-2.5 text-xs ${
+              resultOrder.status === 'REJECTED'
+                ? 'border-amber-200 bg-amber-50 text-amber-800'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            }`}
+          >
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-semibold">
+                {resultOrder.orderNumber} — {resultOrder.status}
+              </p>
+              <p className="mt-0.5">
+                {resultOrder.status === 'REJECTED'
+                  ? resultOrder.rejectionReason
+                  : `${resultOrder.side} ${resultOrder.quantity} sh @ ${formatINR(
+                      resultOrder.executionPrice ?? resultOrder.price
+                    )}`}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white shadow-sm transition disabled:opacity-60 ${
+            isBuy ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
+          }`}
+        >
+          {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+          {isBuy ? `Buy ${stock.symbol}` : `Sell ${stock.symbol}`}
+        </button>
+      </form>
+    </div>
+  );
+}
