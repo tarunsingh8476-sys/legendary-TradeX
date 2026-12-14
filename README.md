@@ -12,7 +12,7 @@
 - **Database:** PostgreSQL 16
 - **Caching & Messaging:** Redis 7 (Cache-Aside & Pub/Sub)
 - **AI Sidecar:** Python 3.11+, FastAPI, Google Agent Development Kit (`google-adk`), Gemini API
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Axios, React Router
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, STOMP WebSockets, Axios, React Router
 - **Containerization:** Docker, Docker Compose
 
 ---
@@ -24,5 +24,5 @@
 - **Spring Security, JWT, Email OTP, Google OAuth & reCAPTCHA v3:** Secures endpoints using stateless JWT access and refresh tokens, BCrypt password hashing, `ROLE_USER`/`ROLE_ADMIN` authorization, anti-IDOR resource-ownership checks, optional 6-digit email OTP verification (with brute-force lockout and resend cooldown), cryptographic Google ID Token login/signup via JWKS, and invisible Google reCAPTCHA v3 score/action validation.
 - **Redis & STOMP WebSockets (Caching & Real-Time Updates):** Implements Cache-Aside (`@Cacheable`) with TTLs and `@CacheEvict` invalidation for stock details and user watchlists. Uses a scheduled market simulator (`@Scheduled`) and Spring application events to match pending limit orders and publish price ticks via Redis Pub/Sub to WebSocket/STOMP subscribers (`/topic/market-ticks` and `/topic/trades`).
 - **Python FastAPI + Google ADK (Read-Only AI Assistant):** Runs as an isolated AI sidecar behind Spring Boot (`/api/ai/**`) with Server-Sent Events (SSE) streaming. Verifies the caller's Spring Boot JWT and delegates read-only tools via ADK `ToolContext` to analyze stocks, holdings, portfolio P&L, and order history without exposing write or trading actions.
-- **React, TypeScript & Tailwind CSS (Frontend):** Provides the landing page, registration with 6-digit email OTP verification, login, Google Sign-In/Sign-Up UI, invisible reCAPTCHA v3 integration, Axios JWT/refresh-token handling, and protected dashboard routing.
+- **React, TypeScript & Tailwind CSS (Frontend):** Provides the full paper-trading web interface including landing, login/registration, optional 6-digit email OTP verification, Google Sign-In/Sign-Up, invisible reCAPTCHA v3, Axios JWT refresh handling, live STOMP WebSocket market ticks, Recharts stock and portfolio charts, watchlists, idempotent buy/sell order execution, virtual wallet and ledger views, read-only AI assistant chat (with SSE streaming), notifications, profile, and role-based admin controls.
 - **Docker & Docker Compose:** Packages the Spring Boot backend (multi-stage Maven/JRE build) and Python AI service alongside PostgreSQL and Redis with healthchecks and service networking.
