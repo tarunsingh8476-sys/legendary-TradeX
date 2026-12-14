@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, Bot, Loader2, MessageSquarePlus, Send, ShieldAlert, Sparkles, Trash2, Wrench } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { aiApi } from '../api/services';
@@ -26,6 +26,11 @@ export function AiAssistantPage() {
   const [useStreaming, setUseStreaming] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, sending]);
 
   const loadConversations = useCallback(async () => {
     try {
@@ -283,18 +288,30 @@ export function AiAssistantPage() {
                         </div>
                       )}
 
-                      <p
-                        className={`mt-1 text-[10px] ${
+                      <div
+                        className={`mt-1 flex items-center gap-2 text-[10px] ${
                           isUser ? 'text-orange-100' : 'text-slate-400'
                         }`}
                       >
-                        {formatDateTime(m.createdAt)}
-                      </p>
+                        <span>{formatDateTime(m.createdAt)}</span>
+                        {!isUser && m.liveLlmUsed !== undefined && (
+                          <span
+                            className={`rounded px-1.5 py-0.5 font-medium ${
+                              m.liveLlmUsed
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'bg-amber-50 text-amber-700'
+                            }`}
+                          >
+                            {m.liveLlmUsed ? 'Live Gemini' : 'Demo Mode'}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   );
                 })
               )}
+              <div ref={messagesEndRef} />
             </div>
 
             {error && (
