@@ -50,12 +50,11 @@ public class EmailService {
                 "Hi %s,%n%n"
                         + "Welcome to TradeX (Paper-Trading Platform)!%n%n"
                         + "Your 6-digit email verification code is: %s%n%n"
-                        + "This code will expire in %d minutes. Never share this OTP with anyone.%n%n"
-                        + "If you did not create a TradeX account, you can safely ignore this email.%n",
+                        + "This code expires in %d minutes. Never share this OTP with anyone.%n",
                 fullName, otp, expiryMinutes
         ));
 
         mailSender.send(message);
-        log.info("Sent email verification OTP to {}", toEmail);
+        log.info("Sent email verification OTP to {} via SMTP", toEmail);
     }
 }

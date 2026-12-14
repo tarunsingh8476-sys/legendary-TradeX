@@ -29,6 +29,7 @@ public class AuthService {
     private final OtpService otpService;
     private final GoogleTokenVerifierService googleTokenVerifierService;
     private final RecaptchaService recaptchaService;
+    private final boolean otpRequired;
     private final long otpResendCooldownSeconds;
 
     public AuthService(
@@ -40,6 +41,7 @@ public class AuthService {
             OtpService otpService,
             GoogleTokenVerifierService googleTokenVerifierService,
             RecaptchaService recaptchaService,
+            @Value("${tradex.otp.required:false}") boolean otpRequired,
             @Value("${tradex.otp.resend-cooldown-seconds:60}") long otpResendCooldownSeconds
     ) {
         this.userRepository = userRepository;
@@ -50,6 +52,7 @@ public class AuthService {
         this.otpService = otpService;
         this.googleTokenVerifierService = googleTokenVerifierService;
         this.recaptchaService = recaptchaService;
+        this.otpRequired = otpRequired;
         this.otpResendCooldownSeconds = otpResendCooldownSeconds;
     }
 
@@ -59,16 +62,18 @@ public class AuthService {
 
         String normalizedEmail = normalizeEmail(request.getEmail());
         User existingUser = userRepository.findByEmail(normalizedEmail).orElse(null);
+        boolean autoVerified = !otpRequired;
 
         User savedUser;
         if (existingUser != null) {
             if (existingUser.isEmailVerified()) {
                 throw new BadRequestException("An account with this email already exists");
             }
-            // Allow re-registration to update unverified details and issue a fresh OTP
+            // Allow re-registration to update unverified details
             existingUser.setFullName(request.getFullName().trim());
             existingUser.setPassword(passwordEncoder.encode(request.getPassword()));
             existingUser.setAuthProvider(AuthProvider.LOCAL);
+            existingUser.setEmailVerified(autoVerified);
             savedUser = userRepository.save(existingUser);
         } else {
             User user = User.builder()
@@ -77,7 +82,7 @@ public class AuthService {
                     .fullName(request.getFullName().trim())
                     .role(Role.ROLE_USER)
                     .authProvider(AuthProvider.LOCAL)
-                    .emailVerified(false)
+                    .emailVerified(autoVerified)
                     .enabled(true)
                     .build();
             savedUser = userRepository.save(user);
@@ -85,6 +90,10 @@ public class AuthService {
 
         // Provision initial virtual wallet with ₹1,00,000 (idempotent if already exists)
         walletService.getOrCreateWalletForUser(savedUser);
+
+        if (!otpRequired) {
+            return issueAuthTokens(savedUser);
+        }
 
         // Generate 6-digit OTP and send via SMTP (or dev console fallback)
         otpService.generateAndSendOtp(savedUser, false);
@@ -149,7 +158,7 @@ public class AuthService {
         User user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        if (!user.isEmailVerified()) {
+        if (otpRequired && !user.isEmailVerified()) {
             throw new EmailNotVerifiedException(
                     "Your email is not verified yet. Please enter the 6-digit OTP sent to your email or request a new OTP."
             );
@@ -216,7 +225,7 @@ public class AuthService {
         if (!user.isEnabled()) {
             throw new DisabledException("Your account has been disabled.");
         }
-        if (!user.isEmailVerified()) {
+        if (otpRequired && !user.isEmailVerified()) {
             throw new EmailNotVerifiedException("Email is not verified yet.");
         }
         if (!jwtService.isTokenValid(request.getRefreshToken(), user.getEmail())) {

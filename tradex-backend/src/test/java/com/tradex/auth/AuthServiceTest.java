@@ -71,6 +71,7 @@ class AuthServiceTest {
                 otpService,
                 googleTokenVerifierService,
                 recaptchaService,
+                true,
                 60L
         );
     }

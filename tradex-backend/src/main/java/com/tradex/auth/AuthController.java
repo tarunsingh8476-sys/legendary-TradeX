@@ -24,8 +24,11 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
         AuthResponse response = authService.register(request);
+        String msg = response.isVerificationRequired()
+                ? "Registration successful. Please verify your email using the 6-digit OTP sent to you."
+                : "User registered successfully";
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok("Registration successful. Please verify your email using the 6-digit OTP sent to you.", response));
+                .body(ApiResponse.ok(msg, response));
     }
 
     @PostMapping("/verify-otp")

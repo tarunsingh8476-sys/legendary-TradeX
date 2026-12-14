@@ -25,7 +25,7 @@ spring:
 
   data:
     redis:
-      host: redis
+      host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
 
   mail:
@@ -43,7 +43,7 @@ spring:
 
 tradex:
   jwt:
-    secret: ${JWT_SECRET:}
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
 
     access-token-expiration-ms: 900000
 
@@ -54,6 +54,7 @@ tradex:
     from: ${MAIL_FROM:no-reply@tradex.local}
 
   otp:
+    required: ${OTP_REQUIRED:false}
     expiration-minutes: ${OTP_EXPIRATION_MINUTES:10}
     resend-cooldown-seconds: ${OTP_RESEND_COOLDOWN_SECONDS:60}
     max-attempts: ${OTP_MAX_ATTEMPTS:5}

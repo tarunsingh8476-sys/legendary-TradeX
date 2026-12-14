@@ -33,14 +33,14 @@ public class User {
     private Role role;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, columnDefinition = "varchar(20) not null default 'LOCAL'")
+    @Column(nullable = false, length = 20)
     @Builder.Default
     private AuthProvider authProvider = AuthProvider.LOCAL;
 
     @Column(unique = true, length = 128)
     private String googleId;
 
-    @Column(nullable = false, columnDefinition = "boolean not null default false")
+    @Column(nullable = false)
     @Builder.Default
     private boolean emailVerified = false;
 
