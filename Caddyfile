@@ -1,0 +1,14 @@
+{$DOMAIN} {
+    # Keep SSE streaming completely unbuffered for Agentic AI chat
+    handle /api/ai/chat/stream {
+        reverse_proxy tradex-backend:8080 {
+            flush_interval -1
+        }
+    }
+
+    # Proxy all REST APIs and STOMP WebSockets (/ws-direct, /ws)
+    handle {
+        encode zstd gzip
+        reverse_proxy tradex-backend:8080
+    }
+}
