@@ -5,6 +5,7 @@ import { aiApi } from '../api/services';
 import { Navbar } from '../components/Navbar';
 import type { AiConversation, AiMessage } from '../types/api';
 import { formatDateTime } from '../utils/format';
+import { renderMarkdownBlocks } from '../utils/markdown';
 
 interface DisplayMessage extends AiMessage {
   toolsUsed?: string[];
@@ -14,7 +15,7 @@ interface DisplayMessage extends AiMessage {
 const SAMPLE_PROMPTS = [
   'Analyze my current portfolio and P&L',
   'Check my virtual wallet balance and recent orders',
-  'Tell me the current simulated details for TCS',
+  'Tell me the current simulated details for RELIANCE',
   'Explain the difference between Market and Limit orders',
 ];
 
@@ -266,13 +267,19 @@ export function AiAssistantPage() {
                     className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap ${
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
                         isUser
-                          ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                          ? 'whitespace-pre-wrap bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
                           : 'border border-slate-200 bg-slate-50 text-slate-800'
                       }`}
                     >
-                      <p>{m.content || (sending ? 'Thinking...' : '')}</p>
+                      {isUser ? (
+                        <p>{m.content}</p>
+                      ) : m.content ? (
+                        renderMarkdownBlocks(m.content)
+                      ) : (
+                        <p className="text-slate-500">{sending ? 'Thinking...' : ''}</p>
+                      )}
 
                       {m.toolsUsed && m.toolsUsed.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-slate-200/80 pt-2">
@@ -327,7 +334,7 @@ export function AiAssistantPage() {
                 maxLength={2000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Google ADK AI about your portfolio, TCS, or trading concepts..."
+                placeholder="Ask Google ADK AI about your portfolio, RELIANCE, or trading concepts..."
                 className="input-refined flex-1"
               />
               <button
