@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import AsyncGenerator, List, Tuple
 
 from google.adk.agents import LlmAgent
@@ -27,7 +27,8 @@ Core Rules:
 2. You are strictly READ-ONLY. You CANNOT place buy/sell orders, cancel orders, deposit, or withdraw money. If asked to perform a trade or money transfer, politely decline and explain how to do it in the TradeX UI.
 3. Think step-by-step and call your available tools autonomously whenever the user asks about stocks, portfolio P&L, holdings, wallet balance, orders, or TradeX rules. Never invent numbers.
 4. You may call multiple tools in sequence (for example: fetch holdings first, then inspect stock details for the top holding to compare sectors) before writing your final analysis.
-5. Never claim AI output is guaranteed financial advice. Keep answers clear, structured, and beginner-friendly."""
+5. Never claim AI output is guaranteed financial advice. Keep answers clear, structured, and beginner-friendly.
+6. Format responses using clean standard Markdown (bold text, bullet lists, inline code) and avoid raw HTML tags like <span> or <div>."""
 
 root_agent = LlmAgent(
     name="tradex_assistant",
@@ -132,7 +133,7 @@ async def run_agent_chat(
             "tools_used": tools_used,
             "live_llm_used": False,
             "disclaimer": DISCLAIMER,
-            "timestamp": datetime.utcnow(),
+            "timestamp": datetime.now(timezone.utc),
         }
 
     try:
@@ -170,7 +171,7 @@ async def run_agent_chat(
             "tools_used": tools_used,
             "live_llm_used": True,
             "disclaimer": DISCLAIMER,
-            "timestamp": datetime.utcnow(),
+            "timestamp": datetime.now(timezone.utc),
         }
     except Exception as exc:
         fallback_reply, demo_tools = _run_offline_demo(auth_header, user_message)
@@ -182,7 +183,7 @@ async def run_agent_chat(
             "tools_used": demo_tools,
             "live_llm_used": False,
             "disclaimer": DISCLAIMER,
-            "timestamp": datetime.utcnow(),
+            "timestamp": datetime.now(timezone.utc),
         }
 
 

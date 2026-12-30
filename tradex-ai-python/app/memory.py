@@ -1,16 +1,20 @@
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from threading import Lock
 from typing import Dict, List, Optional
 import uuid
 from fastapi import HTTPException, status
 
 
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
 @dataclass
 class StoredMessage:
     role: str
     content: str
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=_utc_now)
 
 
 @dataclass
@@ -19,7 +23,7 @@ class ConversationRecord:
     user_email: str
     title: str
     messages: List[StoredMessage] = field(default_factory=list)
-    updated_at: datetime = field(default_factory=datetime.utcnow)
+    updated_at: datetime = field(default_factory=_utc_now)
 
 
 class ConversationMemoryStore:
@@ -59,7 +63,7 @@ class ConversationMemoryStore:
                 return
             record.messages.append(StoredMessage(role="USER", content=user_text))
             record.messages.append(StoredMessage(role="ASSISTANT", content=assistant_text))
-            record.updated_at = datetime.utcnow()
+            record.updated_at = _utc_now()
 
     def get_window(self, conversation_id: str) -> List[StoredMessage]:
         with self._lock:
