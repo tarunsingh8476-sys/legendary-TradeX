@@ -12,7 +12,10 @@ class TradeXBackendClient:
     """
 
     def __init__(self, base_url: str = settings.tradex_backend_url) -> None:
-        self.base_url = base_url.rstrip("/")
+        normalized = base_url.strip().rstrip("/")
+        if normalized and not normalized.startswith(("http://", "https://")):
+            normalized = f"https://{normalized}"
+        self.base_url = normalized
 
     async def verify_user(self, auth_header: Optional[str]) -> Dict[str, Any]:
         if not auth_header or not auth_header.startswith("Bearer "):
@@ -21,7 +24,7 @@ class TradeXBackendClient:
                 detail="Missing or invalid Authorization Bearer token",
             )
 
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with httpx.AsyncClient(timeout=25.0) as client:
             try:
                 resp = await client.get(
                     f"{self.base_url}/api/auth/me",
@@ -48,7 +51,7 @@ class TradeXBackendClient:
         if auth_header:
             headers["Authorization"] = auth_header
 
-        with httpx.Client(timeout=10.0) as client:
+        with httpx.Client(timeout=25.0) as client:
             resp = client.get(f"{self.base_url}{path}", headers=headers, params=params)
             if resp.status_code >= 400:
                 try:

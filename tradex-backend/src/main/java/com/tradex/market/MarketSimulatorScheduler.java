@@ -26,7 +26,7 @@ public class MarketSimulatorScheduler {
      * 1. Matches and fills pending limit orders (Trading Engine)
      * 2. Pushes live price quotes via WebSockets to /topic/market-ticks
      */
-    @Scheduled(fixedDelay = 5000, initialDelay = 10000)
+    @Scheduled(fixedDelayString = "${tradex.market.simulation.interval-ms:5000}", initialDelay = 10000)
     public void runMarketSimulation() {
         try {
             stockService.simulatePriceFluctuations();

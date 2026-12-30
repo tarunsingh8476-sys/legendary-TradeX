@@ -40,12 +40,16 @@ public class PythonAdkBridgeService {
             @Value("${tradex.ai.python-adk.url:http://localhost:8000}") String pythonAdkUrl,
             ObjectMapper objectMapper
     ) {
-        this.pythonAdkUrl = pythonAdkUrl.replaceAll("/$", "");
+        String normalizedUrl = pythonAdkUrl.trim().replaceAll("/+$", "");
+        if (!normalizedUrl.isEmpty() && !normalizedUrl.startsWith("http://") && !normalizedUrl.startsWith("https://")) {
+            normalizedUrl = "https://" + normalizedUrl;
+        }
+        this.pythonAdkUrl = normalizedUrl;
         this.objectMapper = objectMapper;
 
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(Duration.ofSeconds(3));
-        factory.setReadTimeout(Duration.ofSeconds(45));
+        factory.setConnectTimeout(Duration.ofSeconds(15));
+        factory.setReadTimeout(Duration.ofSeconds(60));
 
         this.restClient = RestClient.builder()
                 .baseUrl(this.pythonAdkUrl)
@@ -53,7 +57,7 @@ public class PythonAdkBridgeService {
                 .build();
 
         this.httpClient = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(3))
+                .connectTimeout(Duration.ofSeconds(15))
                 .build();
     }
 

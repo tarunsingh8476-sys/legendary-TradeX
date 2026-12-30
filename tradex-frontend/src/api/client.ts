@@ -66,7 +66,10 @@ apiClient.interceptors.response.use(
 
 export function extractErrorMessage(err: unknown, fallback = 'Something went wrong'): string {
   if (axios.isAxiosError(err)) {
-    const data = err.response?.data as ApiResponse<Record<string, string>> | undefined;
+    if (!err.response) {
+      return 'Cannot reach the TradeX backend server right now. If it is waking up on a free host, wait ~30 seconds and try again.';
+    }
+    const data = err.response.data as ApiResponse<Record<string, string>> | undefined;
     if (data?.data && typeof data.data === 'object') {
       const firstFieldError = Object.values(data.data)[0];
       if (firstFieldError) return firstFieldError;

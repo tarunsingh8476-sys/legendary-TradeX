@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: tradex-backend
+    runtime: docker
+    plan: free
+    rootDir: tradex-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: JAVA_OPTS
+        value: "-Xms64m -Xmx256m -XX:+UseSerialGC"
+      - key: JPA_SHOW_SQL
+        value: "false"
+      - key: DB_POOL_MAX
+        value: "5"
+      - key: MARKET_SIMULATION_INTERVAL_MS
+        value: "10000"
+      - key: OTP_REQUIRED
+        value: "false"
+      - key: MAIL_ENABLED
+        value: "false"
+      - key: RECAPTCHA_ENABLED
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://tradex-frontend-kappa.vercel.app,https://tradex-frontend-tarunsingh8476-sys-projects.vercel.app,http://localhost:*"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: SPRING_DATA_REDIS_URL
+        sync: false
+      - key: PYTHON_ADK_URL
+        value: "https://tradex-ai-python.onrender.com"
+
+  - type: web
+    name: tradex-ai-python
+    runtime: docker
+    plan: free
+    rootDir: tradex-ai-python
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: TRADEX_BACKEND_URL
+        fromService:
+          type: web
+          name: tradex-backend
+          property: host
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-3.5-flash-lite"
