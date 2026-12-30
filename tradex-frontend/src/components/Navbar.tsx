@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   Shield,
+  Sparkles,
   Star,
   TrendingUp,
   User,
@@ -40,17 +41,22 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md shadow-[0_1px_14px_rgba(15,23,42,0.04)]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <Link to={isAuthenticated ? '/dashboard' : '/'} className="flex items-center gap-2 shrink-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white shadow-sm">
+          <Link to={isAuthenticated ? '/dashboard' : '/'} className="group flex items-center gap-2.5 shrink-0">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white shadow-md shadow-indigo-600/25 transition group-hover:scale-105">
               <TrendingUp className="h-5 w-5" />
             </div>
-            <span className="text-xl font-bold tracking-tight text-slate-900">TradeX</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xl font-extrabold tracking-tight text-slate-900">
+                Trade<span className="text-indigo-600">X</span>
+              </span>
+            </div>
           </Link>
-          <span className="hidden rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold tracking-wide text-amber-800 xl:inline-block">
-            SIMULATED
+          <span className="hidden items-center gap-1 rounded-full border border-indigo-200/80 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700 xl:inline-flex">
+            <Sparkles className="h-2.5 w-2.5" />
+            Simulated
           </span>
         </div>
 
@@ -62,10 +68,10 @@ export function Navbar() {
                   key={to}
                   to={to}
                   className={({ isActive }) =>
-                    `rounded-lg px-2.5 py-1.5 text-sm font-medium transition ${
+                    `rounded-xl px-2.5 py-1.5 text-sm font-semibold transition ${
                       isActive
-                        ? 'bg-orange-50 text-orange-700'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70'
+                        : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900'
                     }`
                   }
                 >
@@ -76,40 +82,44 @@ export function Navbar() {
                 <NavLink
                   to="/admin"
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium transition ${
+                    `inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition ${
                       isActive
-                        ? 'bg-orange-50 text-orange-700'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                        ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70'
+                        : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900'
                     }`
                   }
                 >
-                  <Shield className="h-3.5 w-3.5 text-orange-600" />
+                  <Shield className="h-3.5 w-3.5 text-indigo-600" />
                   Admin
                 </NavLink>
               )}
             </nav>
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <span
                 title={wsConnected ? 'Live STOMP WebSocket connected' : 'Connecting to market feed'}
-                className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 sm:inline-flex"
+                className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold sm:inline-flex ${
+                  wsConnected
+                    ? 'border-emerald-200 bg-emerald-50/90 text-emerald-700'
+                    : 'border-amber-200 bg-amber-50/90 text-amber-700'
+                }`}
               >
                 <span
                   className={`h-2 w-2 rounded-full ${
                     wsConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'
                   }`}
                 />
-                {wsConnected ? 'Live' : 'Connecting'}
+                {wsConnected ? 'Live Feed' : 'Connecting'}
               </span>
 
               <Link
                 to="/notifications"
-                className="relative rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                className="relative rounded-xl border border-slate-200/90 bg-white p-2 text-slate-600 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700"
                 title="Notifications"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-orange-600 px-1 text-[10px] font-bold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white shadow-sm">
                     {unreadCount > 9 ? '9+' : unreadCount}
                   </span>
                 )}
@@ -117,16 +127,16 @@ export function Navbar() {
 
               <Link
                 to="/profile"
-                className="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 sm:inline-flex"
                 title="Profile & Settings"
               >
-                <User className="h-4 w-4 text-slate-500" />
+                <User className="h-4 w-4 text-indigo-500" />
                 <span className="max-w-[110px] truncate">{user.fullName}</span>
               </Link>
 
               <button
                 onClick={handleLogout}
-                className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:inline-flex"
               >
                 <LogOut className="h-4 w-4" />
                 <span className="hidden xl:inline">Logout</span>
@@ -134,7 +144,7 @@ export function Navbar() {
 
               <button
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="rounded-lg border border-slate-200 p-2 text-slate-700 lg:hidden"
+                className="rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-sm lg:hidden"
                 aria-label="Toggle Menu"
               >
                 {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -142,16 +152,16 @@ export function Navbar() {
             </div>
           </>
         ) : (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <Link
               to="/login"
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
             >
-              Login
+              Sign In
             </Link>
             <Link
               to="/register"
-              className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-700"
+              className="btn-primary-gradient px-4 py-2 text-sm"
             >
               Open Free Account
             </Link>
@@ -160,7 +170,7 @@ export function Navbar() {
       </div>
 
       {isAuthenticated && user && mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <div className="border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
               <NavLink
@@ -168,8 +178,8 @@ export function Navbar() {
                 to={to}
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                    isActive ? 'bg-orange-50 text-orange-700' : 'text-slate-700 hover:bg-slate-100'
+                  `flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${
+                    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
                   }`
                 }
               >
@@ -181,8 +191,8 @@ export function Navbar() {
               to="/profile"
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                  isActive ? 'bg-orange-50 text-orange-700' : 'text-slate-700 hover:bg-slate-100'
+                `flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${
+                  isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
                 }`
               }
             >
@@ -194,12 +204,12 @@ export function Navbar() {
                 to="/admin"
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                    isActive ? 'bg-orange-50 text-orange-700' : 'text-slate-700 hover:bg-slate-100'
+                  `flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${
+                    isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-100'
                   }`
                 }
               >
-                <Shield className="h-4 w-4 text-orange-600" />
+                <Shield className="h-4 w-4 text-indigo-600" />
                 Admin
               </NavLink>
             )}
@@ -209,7 +219,7 @@ export function Navbar() {
               setMobileOpen(false);
               handleLogout();
             }}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2 text-sm font-semibold text-slate-700 hover:bg-rose-50 hover:text-rose-700"
           >
             <LogOut className="h-4 w-4" />
             Logout

@@ -7,15 +7,15 @@ export function NotificationsPage() {
   const { notifications, unreadCount, wsConnected, markAllRead, clearNotifications } = useMarket();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Notifications &amp; Live Alerts</h1>
-            <p className="mt-1 flex items-center gap-2 text-sm text-slate-600">
-              <Radio className={`h-4 w-4 ${wsConnected ? 'text-emerald-600' : 'text-amber-500'}`} />
+            <h1 className="text-2xl font-extrabold tracking-tight">Notifications &amp; Live Alerts</h1>
+            <p className="mt-1 flex items-center gap-2 text-sm text-indigo-100/90">
+              <Radio className={`h-4 w-4 ${wsConnected ? 'text-emerald-300' : 'text-amber-300'}`} />
               WebSocket /topic/trades stream: {wsConnected ? 'Connected' : 'Reconnecting...'} ({unreadCount} unread)
             </p>
           </div>
@@ -24,7 +24,7 @@ export function NotificationsPage() {
             <button
               onClick={markAllRead}
               disabled={unreadCount === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+              className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/20 disabled:opacity-50"
             >
               <CheckCheck className="h-4 w-4" />
               Mark All Read
@@ -32,13 +32,13 @@ export function NotificationsPage() {
             <button
               onClick={clearNotifications}
               disabled={notifications.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-bold text-rose-600 transition hover:bg-white disabled:opacity-50"
             >
               <Trash2 className="h-4 w-4" />
               Clear
             </button>
           </div>
-        </div>
+        </header>
 
         {notifications.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
@@ -50,8 +50,8 @@ export function NotificationsPage() {
             {notifications.map((n) => (
               <div
                 key={n.id}
-                className={`rounded-2xl border bg-white p-4 shadow-sm ${
-                  n.read ? 'border-slate-200' : 'border-orange-300 ring-1 ring-orange-100'
+                className={`card-elevated p-4 ${
+                  n.read ? '' : 'border-indigo-300 ring-2 ring-indigo-500/15'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">

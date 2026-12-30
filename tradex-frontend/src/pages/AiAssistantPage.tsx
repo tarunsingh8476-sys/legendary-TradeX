@@ -156,28 +156,28 @@ export function AiAssistantPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <header className="hero-gradient mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">TradeX AI Research Assistant</h1>
-            <p className="text-xs text-slate-600">
-              Powered by Python FastAPI + Google ADK — read-only portfolio, stock &amp; order analysis.
+            <h1 className="text-2xl font-extrabold tracking-tight">TradeX AI Research Assistant</h1>
+            <p className="mt-1 text-xs text-indigo-100/90 sm:text-sm">
+              Powered by Python FastAPI + Google ADK — strictly read-only portfolio, stock &amp; order analysis.
             </p>
           </div>
 
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+          <label className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-white">
             <input
               type="checkbox"
               checked={useStreaming}
               onChange={(e) => setUseStreaming(e.target.checked)}
-              className="rounded text-orange-600"
+              className="rounded text-indigo-600"
             />
             SSE Streaming Mode
           </label>
-        </div>
+        </header>
 
         <div className="mb-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-800">
           <ShieldAlert className="h-4 w-4 shrink-0" />
@@ -188,10 +188,10 @@ export function AiAssistantPage() {
 
         <div className="grid gap-5 lg:grid-cols-4">
           {/* Sidebar */}
-          <aside className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <aside className="card-elevated p-4">
             <button
               onClick={handleNewChat}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-3 py-2 text-xs font-semibold text-white hover:bg-orange-700"
+              className="btn-primary-gradient w-full px-3 py-2.5 text-xs"
             >
               <MessageSquarePlus className="h-4 w-4" />
               New Conversation
@@ -207,9 +207,9 @@ export function AiAssistantPage() {
                 {conversations.map((c) => (
                   <div
                     key={c.conversationId}
-                    className={`group flex items-center justify-between rounded-xl px-2.5 py-2 text-xs ${
+                    className={`group flex items-center justify-between rounded-xl px-2.5 py-2 text-xs transition ${
                       activeConversationId === c.conversationId
-                        ? 'bg-orange-50 font-semibold text-orange-800'
+                        ? 'bg-indigo-50 font-bold text-indigo-800 ring-1 ring-indigo-100'
                         : 'text-slate-700 hover:bg-slate-50'
                     }`}
                   >
@@ -233,11 +233,11 @@ export function AiAssistantPage() {
           </aside>
 
           {/* Chat Workspace */}
-          <section className="flex h-[580px] flex-col rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-3">
+          <section className="card-elevated flex h-[580px] flex-col lg:col-span-3">
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-purple-50 text-purple-600">
+                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
                     <Bot className="h-6 w-6" />
                   </div>
                   <h2 className="text-base font-bold text-slate-900">Ask about stocks, holdings, or P&amp;L</h2>
@@ -249,9 +249,9 @@ export function AiAssistantPage() {
                       <button
                         key={p}
                         onClick={() => sendMessage(p)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-orange-50 hover:border-orange-200"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
                       >
-                        <Sparkles className="h-3 w-3 text-orange-500" />
+                        <Sparkles className="h-3 w-3 text-indigo-500" />
                         {p}
                       </button>
                     ))}
@@ -268,7 +268,7 @@ export function AiAssistantPage() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap ${
                         isUser
-                          ? 'bg-orange-600 text-white'
+                          ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
                           : 'border border-slate-200 bg-slate-50 text-slate-800'
                       }`}
                     >
@@ -290,7 +290,7 @@ export function AiAssistantPage() {
 
                       <div
                         className={`mt-1 flex items-center gap-2 text-[10px] ${
-                          isUser ? 'text-orange-100' : 'text-slate-400'
+                          isUser ? 'text-indigo-100' : 'text-slate-400'
                         }`}
                       >
                         <span>{formatDateTime(m.createdAt)}</span>
@@ -328,12 +328,12 @@ export function AiAssistantPage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask Google ADK AI about your portfolio, TCS, or trading concepts..."
-                className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-orange-500 focus:outline-none"
+                className="input-refined flex-1"
               />
               <button
                 type="submit"
                 disabled={sending || !input.trim()}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+                className="btn-primary-gradient px-4 py-2.5 text-sm"
               >
                 {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 Send

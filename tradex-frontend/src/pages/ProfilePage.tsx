@@ -7,20 +7,20 @@ export function ProfilePage() {
   const { user, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Profile &amp; Security Settings</h1>
-          <p className="mt-1 text-sm text-slate-600">
+        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
+          <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Security Settings</h1>
+          <p className="mt-1 text-sm text-indigo-100/90">
             Account details retrieved securely from Spring Security context (`/api/auth/me`).
           </p>
-        </div>
+        </header>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
+        <div className="card-elevated space-y-6 p-6">
           <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
               <UserIcon className="h-7 w-7" />
             </div>
             <div>
@@ -30,9 +30,9 @@ export function ProfilePage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                <Shield className="h-4 w-4 text-orange-600" />
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                <Shield className="h-4 w-4 text-indigo-600" />
                 Account Role
               </div>
               <p className="mt-1.5 text-sm font-bold text-slate-900">{user?.role}</p>

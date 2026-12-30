@@ -63,24 +63,24 @@ export function OrdersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Order Book</h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <h1 className="text-2xl font-extrabold tracking-tight">Order Book</h1>
+            <p className="mt-1 text-sm text-indigo-100/90">
               View pending limit orders, executed market/limit orders, cancellations, and rejection reasons.
             </p>
           </div>
           <Link
             to="/market"
-            className="rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-700"
+            className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
           >
             Place New Order
           </Link>
-        </div>
+        </header>
 
         {/* Status Filter Tabs */}
         <div className="mb-5 flex flex-wrap gap-2">
@@ -91,10 +91,10 @@ export function OrdersPage() {
                 setStatusFilter(t.value);
                 setPage(0);
               }}
-              className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+              className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 statusFilter === t.value
-                  ? 'bg-slate-900 text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                  ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/60'
               }`}
             >
               {t.label}
@@ -115,7 +115,7 @@ export function OrdersPage() {
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="card-elevated overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500">

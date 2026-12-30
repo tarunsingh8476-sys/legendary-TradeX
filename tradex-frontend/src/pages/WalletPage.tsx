@@ -97,41 +97,47 @@ export function WalletPage() {
   const activePage = tab === 'transactions' ? txPage : ledgerPage;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Virtual Wallet &amp; Audit Ledger</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Simulated INR funds protected by ACID transactions, pessimistic row locks, and an immutable ledger.
+        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
+          <h1 className="text-2xl font-extrabold tracking-tight">Virtual Wallet &amp; Audit Ledger</h1>
+          <p className="mt-1 text-sm text-indigo-100/90">
+            Simulated INR funds protected by ACID transactions, pessimistic row locks, and an immutable double-entry ledger.
           </p>
-        </div>
+        </header>
 
         {/* Balance Cards */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-indigo-600 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Total Balance</span>
-              <WalletIcon className="h-4 w-4 text-orange-600" />
+              <WalletIcon className="h-4 w-4 text-indigo-600" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">{formatINR(wallet?.balance)}</p>
+            <p className="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
+              {formatINR(wallet?.balance)}
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-emerald-500 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Available to Trade / Withdraw</span>
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-emerald-700">{formatINR(wallet?.availableBalance)}</p>
+            <p className="mt-2 font-mono text-2xl font-extrabold tabular-nums text-emerald-700">
+              {formatINR(wallet?.availableBalance)}
+            </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-amber-500 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Reserved (Pending Limit Orders)</span>
               <Lock className="h-4 w-4 text-amber-600" />
             </div>
-            <p className="mt-2 text-2xl font-bold text-amber-700">{formatINR(wallet?.reservedBalance)}</p>
+            <p className="mt-2 font-mono text-2xl font-extrabold tabular-nums text-amber-700">
+              {formatINR(wallet?.reservedBalance)}
+            </p>
           </div>
         </div>
 
@@ -150,7 +156,7 @@ export function WalletPage() {
 
         {/* Deposit & Withdraw Forms */}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <form onSubmit={handleDeposit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form onSubmit={handleDeposit} className="card-elevated p-5">
             <div className="flex items-center gap-2 text-base font-bold text-slate-900">
               <ArrowDownCircle className="h-5 w-5 text-emerald-600" />
               Add Virtual Cash

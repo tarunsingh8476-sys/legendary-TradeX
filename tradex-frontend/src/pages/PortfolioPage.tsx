@@ -75,24 +75,24 @@ export function PortfolioPage() {
   }, [liveHoldings, summary]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Portfolio &amp; Holdings</h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <h1 className="text-2xl font-extrabold tracking-tight">Portfolio &amp; Holdings</h1>
+            <p className="mt-1 text-sm text-indigo-100/90">
               Live valuations, weighted-average buy price, and unrealized vs realized P&amp;L.
             </p>
           </div>
           <Link
             to="/market"
-            className="rounded-xl bg-orange-600 px-4 py-2 text-xs font-semibold text-white hover:bg-orange-700"
+            className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
           >
             Buy More Stocks
           </Link>
-        </div>
+        </header>
 
         {error && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -103,41 +103,41 @@ export function PortfolioPage() {
 
         {/* KPI Cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-medium text-slate-500">Invested Value</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+          <div className="card-elevated border-t-4 border-t-slate-400 p-5">
+            <p className="text-xs font-semibold text-slate-500">Invested Value</p>
+            <p className="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
               {loading ? '...' : formatINR(liveTotals?.totalInvestedValue)}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-medium text-slate-500">Current Portfolio Value</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+          <div className="card-elevated border-t-4 border-t-indigo-600 p-5">
+            <p className="text-xs font-semibold text-slate-500">Current Portfolio Value</p>
+            <p className="mt-2 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
               {loading ? '...' : formatINR(liveTotals?.currentPortfolioValue)}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-medium text-slate-500">Unrealized P&amp;L (Live)</p>
-            <p className={`mt-2 text-2xl font-bold ${pnlColorClass(liveTotals?.totalUnrealizedPnL)}`}>
+          <div className="card-elevated border-t-4 border-t-emerald-500 p-5">
+            <p className="text-xs font-semibold text-slate-500">Unrealized P&amp;L (Live)</p>
+            <p className={`mt-2 font-mono text-2xl font-extrabold tabular-nums ${pnlColorClass(liveTotals?.totalUnrealizedPnL)}`}>
               {loading ? '...' : formatINR(liveTotals?.totalUnrealizedPnL, true)}
             </p>
-            <p className={`text-xs font-semibold ${pnlColorClass(liveTotals?.totalUnrealizedPnL)}`}>
+            <p className={`font-mono text-xs font-semibold ${pnlColorClass(liveTotals?.totalUnrealizedPnL)}`}>
               {formatPercent(liveTotals?.totalUnrealizedPnLPercentage)}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-medium text-slate-500">Realized P&amp;L (Closed Sells)</p>
-            <p className={`mt-2 text-2xl font-bold ${pnlColorClass(liveTotals?.totalRealizedPnL)}`}>
+          <div className="card-elevated border-t-4 border-t-violet-500 p-5">
+            <p className="text-xs font-semibold text-slate-500">Realized P&amp;L (Closed Sells)</p>
+            <p className={`mt-2 font-mono text-2xl font-extrabold tabular-nums ${pnlColorClass(liveTotals?.totalRealizedPnL)}`}>
               {loading ? '...' : formatINR(liveTotals?.totalRealizedPnL, true)}
             </p>
             <p className="text-xs text-slate-500">
-              Account Net Worth: {formatINR(liveTotals?.totalAccountValue)}
+              Account Net Worth: <span className="font-mono font-semibold">{formatINR(liveTotals?.totalAccountValue)}</span>
             </p>
           </div>
         </div>
 
         {/* Holdings Chart */}
         {liveHoldings.length > 0 && (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="card-elevated mt-6 p-5">
             <h2 className="mb-4 text-base font-bold text-slate-900">Invested vs Current Value by Stock</h2>
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -147,8 +147,8 @@ export function PortfolioPage() {
                   <YAxis tick={{ fontSize: 11, fill: '#475569' }} tickFormatter={(v) => `₹${v}`} />
                   <Tooltip formatter={(val) => formatINR(Number(val ?? 0))} />
                   <Legend />
-                  <Bar dataKey="investedValue" name="Invested" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="currentValue" name="Current Value" fill="#ea580c" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="investedValue" name="Invested" fill="#94a3b8" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="currentValue" name="Current Value" fill="#4f46e5" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -156,7 +156,7 @@ export function PortfolioPage() {
         )}
 
         {/* Holdings Table */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="card-elevated mt-6 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500">

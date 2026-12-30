@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { AlertCircle, Loader2, ShieldCheck, UserPlus } from 'lucide-react';
+import { AlertCircle, Check, Loader2, ShieldCheck, Sparkles, UserPlus, Wallet } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { Navbar } from '../components/Navbar';
@@ -150,23 +150,59 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
-      <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <main className="mx-auto max-w-lg px-4 py-10 sm:py-12">
+        {/* Signature Indigo Hero Card Header */}
+        <header className="hero-gradient mb-5 rounded-2xl p-6 text-white shadow-hero">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+              <Sparkles className="h-3 w-3 text-amber-300" />
+              Paper Trading Account
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 font-mono text-xs font-bold text-indigo-950">
+              ₹1,00,000 Virtual Cash
+            </span>
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight">Open Free TradeX Account</h1>
+          <p className="mt-1 text-sm text-indigo-100/90">
+            Zero real money required — start with virtual cash and live simulated stock ticks.
+          </p>
+        </header>
+
+        <section className="card-elevated p-7 sm:p-8">
+          {/* Progress Stepper (Mirroring Society Registration Aesthetic) */}
+          <nav aria-label="Account setup progress" className="mb-6 flex items-center justify-between gap-2 border-b border-slate-100 pb-5">
+            <div className={`flex items-center gap-2 text-xs font-semibold ${step === 'form' ? 'text-indigo-600' : 'text-emerald-600'}`}>
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+                  step === 'form' ? 'bg-indigo-600 text-white' : 'bg-emerald-600 text-white'
+                }`}
+              >
+                {step === 'otp' ? <Check className="h-3.5 w-3.5" /> : '1'}
+              </span>
+              <span>Account Details</span>
+            </div>
+            <div className="h-0.5 flex-1 bg-slate-200" />
+            <div className={`flex items-center gap-2 text-xs font-semibold ${step === 'otp' ? 'text-indigo-600' : 'text-slate-400'}`}>
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full border text-xs font-bold ${
+                  step === 'otp'
+                    ? 'border-indigo-600 bg-indigo-600 text-white'
+                    : 'border-slate-300 bg-slate-50 text-slate-500'
+                }`}
+              >
+                2
+              </span>
+              <span>{step === 'otp' ? 'Verify OTP' : 'Start Trading'}</span>
+            </div>
+          </nav>
+
           {step === 'form' ? (
             <>
-              <div className="mb-6">
-                <h1 className="text-2xl font-bold text-slate-900">Create TradeX Account</h1>
-                <p className="mt-1 text-sm text-slate-600">
-                  Get <span className="font-semibold text-emerald-600">₹1,00,000 virtual cash</span>{' '}
-                  automatically to practice trading.
-                </p>
-              </div>
-
               {error && (
-                <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-700">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -174,8 +210,8 @@ export function RegisterPage() {
 
               <form onSubmit={handleRegisterSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-slate-700">
-                    Full Name
+                  <label htmlFor="fullName" className="block text-sm font-semibold text-slate-800">
+                    Full Name <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="fullName"
@@ -183,14 +219,14 @@ export function RegisterPage() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Tarun Sharma"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    placeholder="e.g. Tarun Singh"
+                    className="input-refined mt-1.5"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-                    Email Address
+                  <label htmlFor="email" className="block text-sm font-semibold text-slate-800">
+                    Email Address <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="email"
@@ -199,13 +235,14 @@ export function RegisterPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@tradex.com"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="input-refined mt-1.5"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-slate-700">
-                    Password (min. 6 characters)
+                  <label htmlFor="password" className="block text-sm font-semibold text-slate-800">
+                    Password <span className="text-xs font-normal text-slate-500">(min. 6 characters)</span>{' '}
+                    <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="password"
@@ -215,43 +252,61 @@ export function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="input-refined mt-1.5"
                   />
+                </div>
+
+                {/* Virtual Wallet Welcome Summary Strip */}
+                <div className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-sm">
+                      <Wallet className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-900">Opening Virtual Bonus</p>
+                      <p className="text-[11px] text-slate-500">Auto-credited via double-entry ledger</p>
+                    </div>
+                  </div>
+                  <span className="font-mono text-sm font-extrabold text-emerald-700">₹1,00,000.00</span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-primary-gradient w-full px-4 py-3 text-sm"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending verification OTP...
+                      Creating account...
                     </>
                   ) : (
                     <>
                       <UserPlus className="h-4 w-4" />
-                      Open Free Account
+                      Create Free Account &amp; Claim ₹1,00,000
                     </>
                   )}
                 </button>
               </form>
 
-              <div className="my-5 flex items-center gap-3">
-                <div className="h-px flex-1 bg-slate-200" />
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-400">Or</span>
-                <div className="h-px flex-1 bg-slate-200" />
-              </div>
+              {authConfig.googleEnabled && (
+                <>
+                  <div className="my-5 flex items-center gap-3">
+                    <div className="h-px flex-1 bg-slate-200" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Or</span>
+                    <div className="h-px flex-1 bg-slate-200" />
+                  </div>
 
-              <GoogleSignInButton
-                enabled={authConfig.googleEnabled}
-                clientId={authConfig.googleClientId}
-                text="signup_with"
-                disabled={submitting}
-                onCredential={handleGoogleCredential}
-                onError={(msg) => setError(msg)}
-              />
+                  <GoogleSignInButton
+                    enabled={authConfig.googleEnabled}
+                    clientId={authConfig.googleClientId}
+                    text="signup_with"
+                    disabled={submitting}
+                    onCredential={handleGoogleCredential}
+                    onError={(msg) => setError(msg)}
+                  />
+                </>
+              )}
             </>
           ) : (
             <OtpVerificationForm
@@ -281,20 +336,20 @@ export function RegisterPage() {
           )}
 
           {authConfig.recaptchaEnabled && (
-            <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+            <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-400">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
               <span>Protected by Google reCAPTCHA v3</span>
             </div>
           )}
 
-          <p className="mt-6 text-center text-sm text-slate-600">
-            Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-orange-600 hover:underline">
+          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5 text-sm">
+            <span className="text-slate-500">Already have an account?</span>
+            <Link to="/login" className="font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
               Sign in here
             </Link>
-          </p>
-        </div>
-      </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

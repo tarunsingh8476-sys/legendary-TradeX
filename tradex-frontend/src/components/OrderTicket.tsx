@@ -99,17 +99,22 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
   const isBuy = side === 'BUY';
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center justify-between">
-        <div>
-          <h3 className="text-base font-bold text-slate-900">{stock.symbol}</h3>
-          <p className="text-xs text-slate-500">Live simulated quote: {formatINR(stock.currentPrice)}</p>
+    <div className="card-elevated overflow-hidden">
+      <div className="hero-gradient px-5 py-4 text-white">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-base font-extrabold tracking-tight">{stock.symbol}</h3>
+            <p className="mt-0.5 font-mono text-xs text-indigo-100">
+              Live quote: {formatINR(stock.currentPrice)}
+            </p>
+          </div>
+          <span className="glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-100">
+            Simulated
+          </span>
         </div>
-        <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600">
-          SIMULATED
-        </span>
       </div>
 
+      <div className="p-5">
       <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
         <button
           type="button"
@@ -118,7 +123,7 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
             setResultOrder(null);
             setError(null);
           }}
-          className={`rounded-lg py-2 text-sm font-semibold transition ${
+          className={`rounded-lg py-2 text-sm font-bold transition ${
             isBuy ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -131,7 +136,7 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
             setResultOrder(null);
             setError(null);
           }}
-          className={`rounded-lg py-2 text-sm font-semibold transition ${
+          className={`rounded-lg py-2 text-sm font-bold transition ${
             !isBuy ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -146,9 +151,9 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
               key={orderType}
               type="button"
               onClick={() => setType(orderType)}
-              className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
+              className={`rounded-xl border px-3 py-2 text-xs font-bold transition ${
                 type === orderType
-                  ? 'border-orange-500 bg-orange-50 text-orange-700'
+                  ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
                   : 'border-slate-200 text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -158,19 +163,19 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700">Quantity (Shares)</label>
+          <label className="block text-xs font-semibold text-slate-700">Quantity (Shares)</label>
           <input
             type="number"
             min={1}
             max={100000}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 focus:border-orange-500 focus:outline-none"
+            className="input-refined mt-1 font-mono font-semibold"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-slate-700">
+          <label className="block text-xs font-semibold text-slate-700">
             {type === 'MARKET' ? 'Market Price (Current Simulated)' : 'Limit Target Price (₹)'}
           </label>
           <input
@@ -180,24 +185,24 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
             disabled={type === 'MARKET'}
             value={type === 'MARKET' ? stock.currentPrice : limitPrice}
             onChange={(e) => setLimitPrice(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 disabled:bg-slate-100 disabled:text-slate-500 focus:border-orange-500 focus:outline-none"
+            className="input-refined mt-1 font-mono font-semibold disabled:bg-slate-100 disabled:text-slate-500"
           />
         </div>
 
-        <div className="rounded-xl bg-slate-50 p-3 text-xs space-y-1.5">
+        <div className="space-y-1.5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 text-xs">
           <div className="flex justify-between text-slate-600">
             <span>Estimated Order Value</span>
-            <span className="font-bold text-slate-900">{formatINR(estimatedTotal)}</span>
+            <span className="font-mono font-bold text-slate-900">{formatINR(estimatedTotal)}</span>
           </div>
           {wallet && (
             <div className="flex justify-between text-slate-600">
               <span>Available Virtual Cash</span>
-              <span className="font-semibold text-emerald-700">{formatINR(wallet.availableBalance)}</span>
+              <span className="font-mono font-semibold text-emerald-700">{formatINR(wallet.availableBalance)}</span>
             </div>
           )}
           <div className="flex items-center gap-1 pt-1 text-[10px] text-slate-400">
             <KeyRound className="h-3 w-3 shrink-0" />
-            <span className="truncate">Idempotency-Key: {idempotencyKeyRef.current}</span>
+            <span className="truncate font-mono">Idempotency-Key: {idempotencyKeyRef.current}</span>
           </div>
         </div>
 
@@ -235,14 +240,15 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
         <button
           type="submit"
           disabled={submitting}
-          className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-white shadow-sm transition disabled:opacity-60 ${
-            isBuy ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
+          className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold text-white shadow-md transition disabled:opacity-60 ${
+            isBuy ? 'bg-emerald-600 shadow-emerald-600/20 hover:bg-emerald-700' : 'bg-rose-600 shadow-rose-600/20 hover:bg-rose-700'
           }`}
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
           {isBuy ? `Buy ${stock.symbol}` : `Sell ${stock.symbol}`}
         </button>
       </form>
+      </div>
     </div>
   );
 }

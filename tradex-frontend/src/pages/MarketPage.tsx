@@ -90,14 +90,14 @@ export function MarketPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Market Overview</h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <h1 className="text-2xl font-extrabold tracking-tight">Market Overview</h1>
+            <p className="mt-1 text-sm text-indigo-100/90">
               Simulated equity prices updating live every 5 seconds via Redis Pub/Sub &amp; WebSockets.
             </p>
           </div>
@@ -105,17 +105,17 @@ export function MarketPage() {
           <button
             onClick={handleSimulateTick}
             disabled={simulating}
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50 disabled:opacity-60"
           >
-            <Zap className="h-4 w-4 text-amber-400" />
+            <Zap className="h-4 w-4 text-amber-500" />
             {simulating ? 'Simulating Tick...' : 'Trigger Market Tick'}
           </button>
-        </div>
+        </header>
 
         {/* Search & Filter Controls */}
-        <div className="mb-5 grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-3">
+        <div className="card-elevated mb-5 grid gap-3 p-4 sm:grid-cols-3">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={query}
@@ -124,7 +124,7 @@ export function MarketPage() {
                 setPage(0);
               }}
               placeholder="Search symbol or company (e.g. TCS)"
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-orange-500 focus:outline-none"
+              className="input-refined pl-9"
             />
           </div>
 
@@ -134,7 +134,7 @@ export function MarketPage() {
               setSector(e.target.value);
               setPage(0);
             }}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
+            className="input-refined"
           >
             <option value="">All Sectors</option>
             {SECTORS.filter(Boolean).map((s) => (
@@ -145,11 +145,11 @@ export function MarketPage() {
           </select>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 whitespace-nowrap">Quick Watchlist:</span>
+            <span className="whitespace-nowrap text-xs font-semibold text-slate-500">Quick Watchlist:</span>
             <select
               value={selectedWatchlistId}
               onChange={(e) => setSelectedWatchlistId(e.target.value ? Number(e.target.value) : '')}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs focus:border-orange-500 focus:outline-none"
+              className="input-refined py-2 text-xs"
             >
               {watchlists.length === 0 ? (
                 <option value="">No watchlists yet</option>
@@ -179,7 +179,7 @@ export function MarketPage() {
         )}
 
         {/* Stocks Table */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="card-elevated overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">

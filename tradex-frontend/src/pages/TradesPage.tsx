@@ -34,16 +34,16 @@ export function TradesPage() {
   }, [loadTrades, tradeRevision]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-slate-900">Executed Trade History</h1>
-          <p className="mt-1 text-sm text-slate-600">
+        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
+          <h1 className="text-2xl font-extrabold tracking-tight">Executed Trade History</h1>
+          <p className="mt-1 text-sm text-indigo-100/90">
             Immutable trade execution receipts linked to your completed orders.
           </p>
-        </div>
+        </header>
 
         {error && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -52,7 +52,7 @@ export function TradesPage() {
           </div>
         )}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="card-elevated overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
               <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500">

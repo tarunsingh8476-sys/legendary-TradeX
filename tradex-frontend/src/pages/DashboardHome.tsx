@@ -6,6 +6,7 @@ import {
   Briefcase,
   ClipboardList,
   RefreshCw,
+  Sparkles,
   TrendingDown,
   TrendingUp,
   Wallet as WalletIcon,
@@ -55,53 +56,63 @@ export function DashboardHome() {
     .slice(0, 6);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
-              Paper Trading Terminal (Simulated Market)
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900">
-              Welcome back, {user?.fullName}
-            </h1>
-          </div>
+        {/* Signature Indigo Terminal Hero Banner */}
+        <header className="hero-gradient relative mb-7 overflow-hidden rounded-3xl p-6 text-white shadow-hero sm:p-8">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl" />
+          <div className="relative flex flex-wrap items-center justify-between gap-5">
+            <div>
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+                <Sparkles className="h-3 w-3 text-amber-300" />
+                Paper Trading Terminal • Simulated Market
+              </span>
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Welcome back, {user?.fullName}
+              </h1>
+              <p className="mt-1 text-sm text-indigo-100/85">
+                Track live WebSocket price ticks, manage limit orders, and review your portfolio P&amp;L.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={loadDashboard}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Refresh
-            </button>
-            <Link
-              to="/market"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-orange-700"
-            >
-              Explore Market
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              to="/ai"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-purple-200 bg-purple-50 px-3.5 py-2 text-xs font-semibold text-purple-700 hover:bg-purple-100"
-            >
-              <Bot className="h-3.5 w-3.5" />
-              AI Analyst
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                onClick={loadDashboard}
+                className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                Refresh
+              </button>
+              <Link
+                to="/ai"
+                className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              >
+                <Bot className="h-3.5 w-3.5 text-amber-300" />
+                AI Analyst
+              </Link>
+              <Link
+                to="/market"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+              >
+                Explore Market
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
-        </div>
+        </header>
 
         {/* Summary KPI Cards */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-indigo-600 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Total Account Value</span>
-              <Briefcase className="h-4 w-4 text-orange-500" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                <Briefcase className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+            <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
               {loading ? '...' : formatINR(summary?.totalAccountValue)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
@@ -109,47 +120,59 @@ export function DashboardHome() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-emerald-500 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Available Virtual Cash</span>
-              <WalletIcon className="h-4 w-4 text-emerald-600" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <WalletIcon className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+            <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
               {loading ? '...' : formatINR(wallet?.availableBalance)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Reserved: {formatINR(wallet?.reservedBalance)}
+              Reserved: <span className="font-mono font-semibold text-slate-700">{formatINR(wallet?.reservedBalance)}</span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div className="card-elevated border-t-4 border-t-blue-500 p-5">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Portfolio Valuation</span>
-              <TrendingUp className="h-4 w-4 text-blue-600" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <TrendingUp className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900">
+            <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
               {loading ? '...' : formatINR(summary?.currentPortfolioValue)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Invested: {formatINR(summary?.totalInvestedValue)}
+              Invested: <span className="font-mono font-semibold text-slate-700">{formatINR(summary?.totalInvestedValue)}</span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+          <div
+            className={`card-elevated border-t-4 p-5 ${
+              (summary?.totalUnrealizedPnL ?? 0) >= 0 ? 'border-t-emerald-600' : 'border-t-rose-500'
+            }`}
+          >
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
               <span>Unrealized P&amp;L</span>
               {(summary?.totalUnrealizedPnL ?? 0) >= 0 ? (
-                <TrendingUp className="h-4 w-4 text-emerald-600" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                  <TrendingUp className="h-4 w-4" />
+                </span>
               ) : (
-                <TrendingDown className="h-4 w-4 text-rose-600" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+                  <TrendingDown className="h-4 w-4" />
+                </span>
               )}
             </div>
-            <p className={`mt-2 text-2xl font-bold ${pnlColorClass(summary?.totalUnrealizedPnL)}`}>
+            <p className={`mt-2.5 font-mono text-2xl font-extrabold tabular-nums ${pnlColorClass(summary?.totalUnrealizedPnL)}`}>
               {loading ? '...' : formatINR(summary?.totalUnrealizedPnL, true)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               {formatPercent(summary?.totalUnrealizedPnLPercentage)} • Realized:{' '}
-              <span className={pnlColorClass(summary?.totalRealizedPnL)}>
+              <span className={`font-mono font-semibold ${pnlColorClass(summary?.totalRealizedPnL)}`}>
                 {formatINR(summary?.totalRealizedPnL, true)}
               </span>
             </p>
@@ -158,54 +181,59 @@ export function DashboardHome() {
 
         {/* Live Simulated Market Movers */}
         <section className="mt-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900">Live Market Watch</h2>
-            <Link to="/market" className="text-xs font-semibold text-orange-600 hover:underline">
+          <div className="mb-3.5 flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">Live Market Watch</h2>
+              <p className="text-xs text-slate-500">Top movers refreshed automatically every 5 seconds</p>
+            </div>
+            <Link to="/market" className="text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
               View All Stocks →
             </Link>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {topMovers.map((stock) => {
               const dir = tickDirections[stock.symbol];
               const isPos = stock.changePercentage >= 0;
               return (
                 <div
                   key={stock.symbol}
-                  className={`rounded-2xl border bg-white p-4 shadow-sm transition ${
+                  className={`card-interactive p-4 ${
                     dir === 'up'
-                      ? 'border-emerald-300'
+                      ? 'border-emerald-300 ring-2 ring-emerald-500/10'
                       : dir === 'down'
-                        ? 'border-rose-300'
-                        : 'border-slate-200'
+                        ? 'border-rose-300 ring-2 ring-rose-500/10'
+                        : ''
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
                       <Link
                         to={`/market/${stock.symbol}`}
-                        className="text-base font-bold text-slate-900 hover:text-orange-600"
+                        className="text-base font-extrabold text-slate-900 transition hover:text-indigo-600"
                       >
                         {stock.symbol}
                       </Link>
                       <p className="text-xs text-slate-500 line-clamp-1">{stock.companyName}</p>
                     </div>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
                       {stock.sector}
                     </span>
                   </div>
 
-                  <div className="mt-3 flex items-end justify-between">
+                  <div className="mt-4 flex items-end justify-between">
                     <div>
-                      <p className="text-lg font-bold text-slate-900">{formatINR(stock.currentPrice)}</p>
-                      <p className={`text-xs font-semibold ${isPos ? 'text-emerald-600' : 'text-rose-600'}`}>
+                      <p className="font-mono text-lg font-bold tabular-nums text-slate-900">
+                        {formatINR(stock.currentPrice)}
+                      </p>
+                      <p className={`font-mono text-xs font-semibold tabular-nums ${isPos ? 'text-emerald-600' : 'text-rose-600'}`}>
                         {formatINR(stock.changeAmount, true)} ({formatPercent(stock.changePercentage)})
                       </p>
                     </div>
 
                     <button
                       onClick={() => openOrderModal(stock.symbol, 'BUY')}
-                      className="rounded-lg bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 hover:bg-orange-100"
+                      className="rounded-xl bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200/70 transition hover:bg-indigo-600 hover:text-white"
                     >
                       Trade
                     </button>
@@ -218,18 +246,18 @@ export function DashboardHome() {
 
         {/* Bottom Split: Top Holdings & Recent Orders */}
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="card-elevated p-5">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">Your Active Holdings</h2>
-              <Link to="/portfolio" className="text-xs font-semibold text-orange-600 hover:underline">
+              <Link to="/portfolio" className="text-xs font-bold text-indigo-600 hover:underline">
                 Full Portfolio →
               </Link>
             </div>
 
             {holdings.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center text-sm text-slate-500">
                 No holdings yet. Visit{' '}
-                <Link to="/market" className="font-semibold text-orange-600 hover:underline">
+                <Link to="/market" className="font-bold text-indigo-600 hover:underline">
                   Market
                 </Link>{' '}
                 to place your first paper trade!
@@ -237,20 +265,20 @@ export function DashboardHome() {
             ) : (
               <div className="divide-y divide-slate-100">
                 {holdings.slice(0, 5).map((h) => (
-                  <div key={h.id} className="flex items-center justify-between py-2.5 text-sm">
+                  <div key={h.id} className="flex items-center justify-between py-3 text-sm">
                     <div>
                       <Link
                         to={`/market/${h.stockSymbol}`}
-                        className="font-semibold text-slate-900 hover:text-orange-600"
+                        className="font-bold text-slate-900 hover:text-indigo-600"
                       >
                         {h.stockSymbol}
                       </Link>
                       <p className="text-xs text-slate-500">
-                        {h.quantity} sh • Avg {formatINR(h.averageBuyPrice)}
+                        {h.quantity} sh • Avg <span className="font-mono">{formatINR(h.averageBuyPrice)}</span>
                       </p>
                     </div>
-                    <div className="text-right">
-                      <p className="font-semibold text-slate-900">{formatINR(h.currentValue)}</p>
+                    <div className="text-right font-mono tabular-nums">
+                      <p className="font-bold text-slate-900">{formatINR(h.currentValue)}</p>
                       <p className={`text-xs font-semibold ${pnlColorClass(h.unrealizedPnL)}`}>
                         {formatINR(h.unrealizedPnL, true)} ({formatPercent(h.unrealizedPnLPercentage)})
                       </p>
@@ -261,36 +289,36 @@ export function DashboardHome() {
             )}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="card-elevated p-5">
             <div className="mb-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <ClipboardList className="h-4 w-4 text-slate-500" />
+                <ClipboardList className="h-4 w-4 text-indigo-600" />
                 <h2 className="text-base font-bold text-slate-900">Recent Orders</h2>
               </div>
-              <Link to="/orders" className="text-xs font-semibold text-orange-600 hover:underline">
+              <Link to="/orders" className="text-xs font-bold text-indigo-600 hover:underline">
                 Order Book →
               </Link>
             </div>
 
             {recentOrders.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center text-sm text-slate-500">
                 No orders placed yet.
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
                 {recentOrders.map((o) => (
-                  <div key={o.id} className="flex items-center justify-between py-2.5 text-sm">
+                  <div key={o.id} className="flex items-center justify-between py-3 text-sm">
                     <div>
                       <div className="flex items-center gap-2">
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                          className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
                             o.side === 'BUY' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
                           }`}
                         >
                           {o.side}
                         </span>
-                        <span className="font-semibold text-slate-900">{o.stockSymbol}</span>
-                        <span className="text-xs text-slate-500">
+                        <span className="font-bold text-slate-900">{o.stockSymbol}</span>
+                        <span className="font-mono text-xs text-slate-500">
                           {o.quantity} @ {formatINR(o.executionPrice ?? o.price)}
                         </span>
                       </div>
@@ -299,11 +327,11 @@ export function DashboardHome() {
                       </p>
                     </div>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                         o.status === 'COMPLETED'
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70'
                           : o.status === 'PENDING'
-                            ? 'bg-amber-50 text-amber-700'
+                            ? 'bg-amber-50 text-amber-700 ring-1 ring-amber-200/70'
                             : 'bg-slate-100 text-slate-600'
                       }`}
                     >

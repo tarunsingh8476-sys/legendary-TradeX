@@ -97,21 +97,21 @@ export function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+        <header className="hero-gradient mb-6 flex items-center gap-3.5 rounded-2xl p-6 text-white shadow-hero">
+          <div className="glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-amber-300">
             <Shield className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Admin Control Dashboard</h1>
-            <p className="text-sm text-slate-600">
+            <h1 className="text-2xl font-extrabold tracking-tight">Admin Control Dashboard</h1>
+            <p className="text-sm text-indigo-100/90">
               Platform metrics, user account controls, and simulated stock price management.
             </p>
           </div>
-        </div>
+        </header>
 
         {error && (
           <div className="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
@@ -138,9 +138,9 @@ export function AdminPage() {
               value: stats ? formatINR(stats.totalTradeVolume) : '...',
             },
           ].map((card) => (
-            <div key={card.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="mt-1.5 text-xl font-bold text-slate-900">{card.value}</p>
+            <div key={card.label} className="card-elevated border-t-4 border-t-indigo-600 p-4">
+              <p className="text-xs font-semibold text-slate-500">{card.label}</p>
+              <p className="mt-1.5 font-mono text-xl font-extrabold tabular-nums text-slate-900">{card.value}</p>
             </div>
           ))}
         </div>

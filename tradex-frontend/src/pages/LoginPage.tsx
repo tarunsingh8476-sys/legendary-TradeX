@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { AlertCircle, Loader2, LogIn, ShieldCheck } from 'lucide-react';
+import { AlertCircle, Loader2, Lock, LogIn, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { Navbar } from '../components/Navbar';
@@ -141,22 +141,33 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
-      <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <main className="mx-auto max-w-lg px-4 py-10 sm:py-14">
+        {/* Signature Indigo Hero Card Header */}
+        <header className="hero-gradient mb-5 rounded-2xl p-6 text-white shadow-hero">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+              <Sparkles className="h-3 w-3 text-amber-300" />
+              TradeX Terminal
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-950">
+              <Lock className="h-3 w-3 text-indigo-600" />
+              JWT Secured
+            </span>
+          </div>
+          <h1 className="text-2xl font-extrabold tracking-tight">Welcome Back</h1>
+          <p className="mt-1 text-sm text-indigo-100/90">
+            Sign in to access your simulated stock portfolio, live ticks, and AI analyst.
+          </p>
+        </header>
+
+        <section className="card-elevated p-7 sm:p-8">
           {!needsOtpVerification ? (
             <>
-              <div className="mb-6">
-                <h1 className="text-2xl font-bold text-slate-900">Sign in to TradeX</h1>
-                <p className="mt-1 text-sm text-slate-600">
-                  Access your simulated trading dashboard and virtual wallet.
-                </p>
-              </div>
-
               {error && (
-                <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-700">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -164,8 +175,8 @@ export function LoginPage() {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700">
-                    Email Address
+                  <label htmlFor="email" className="block text-sm font-semibold text-slate-800">
+                    Email Address <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="email"
@@ -174,13 +185,13 @@ export function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@tradex.com"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="input-refined mt-1.5"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="password" className="block text-sm font-medium text-slate-700">
-                    Password
+                  <label htmlFor="password" className="block text-sm font-semibold text-slate-800">
+                    Password <span className="text-rose-600">*</span>
                   </label>
                   <input
                     id="password"
@@ -189,14 +200,14 @@ export function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="input-refined mt-1.5"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="btn-primary-gradient mt-2 w-full px-4 py-3 text-sm"
                 >
                   {submitting ? (
                     <>
@@ -206,26 +217,30 @@ export function LoginPage() {
                   ) : (
                     <>
                       <LogIn className="h-4 w-4" />
-                      Login
+                      Sign In to TradeX
                     </>
                   )}
                 </button>
               </form>
 
-              <div className="my-5 flex items-center gap-3">
-                <div className="h-px flex-1 bg-slate-200" />
-                <span className="text-xs font-medium uppercase tracking-wider text-slate-400">Or</span>
-                <div className="h-px flex-1 bg-slate-200" />
-              </div>
+              {authConfig.googleEnabled && (
+                <>
+                  <div className="my-5 flex items-center gap-3">
+                    <div className="h-px flex-1 bg-slate-200" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Or</span>
+                    <div className="h-px flex-1 bg-slate-200" />
+                  </div>
 
-              <GoogleSignInButton
-                enabled={authConfig.googleEnabled}
-                clientId={authConfig.googleClientId}
-                text="continue_with"
-                disabled={submitting}
-                onCredential={handleGoogleCredential}
-                onError={(msg) => setError(msg)}
-              />
+                  <GoogleSignInButton
+                    enabled={authConfig.googleEnabled}
+                    clientId={authConfig.googleClientId}
+                    text="continue_with"
+                    disabled={submitting}
+                    onCredential={handleGoogleCredential}
+                    onError={(msg) => setError(msg)}
+                  />
+                </>
+              )}
             </>
           ) : (
             <OtpVerificationForm
@@ -255,20 +270,24 @@ export function LoginPage() {
           )}
 
           {authConfig.recaptchaEnabled && (
-            <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+            <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] font-medium text-slate-400">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
               <span>Protected by Google reCAPTCHA v3</span>
             </div>
           )}
 
-          <p className="mt-6 text-center text-sm text-slate-600">
-            New to TradeX?{' '}
-            <Link to="/register" className="font-semibold text-orange-600 hover:underline">
-              Create a free paper-trading account
+          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5 text-sm">
+            <span className="text-slate-500">New to TradeX?</span>
+            <Link
+              to="/register"
+              className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-700 hover:underline"
+            >
+              <TrendingUp className="h-3.5 w-3.5" />
+              Open free account
             </Link>
-          </p>
-        </div>
-      </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

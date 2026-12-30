@@ -76,20 +76,20 @@ export function StockDetailPage() {
   const isPositive = (stock?.changeAmount ?? 0) >= 0;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           to="/market"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Market
         </Link>
 
         {loading && !stock ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-slate-500">
+          <div className="card-elevated p-10 text-center text-slate-500">
             Loading {upperSymbol} quote...
           </div>
         ) : !stock ? (
@@ -100,7 +100,7 @@ export function StockDetailPage() {
           <div className="grid gap-6 lg:grid-cols-3">
             {/* Left 2 Columns: Quote Header, Chart, Metrics */}
             <div className="space-y-6 lg:col-span-2">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="card-elevated border-t-4 border-t-indigo-600 p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2.5">
