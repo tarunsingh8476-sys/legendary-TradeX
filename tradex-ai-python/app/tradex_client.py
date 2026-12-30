@@ -14,6 +14,8 @@ class TradeXBackendClient:
     def __init__(self, base_url: str = settings.tradex_backend_url) -> None:
         normalized = base_url.strip().rstrip("/")
         if normalized and not normalized.startswith(("http://", "https://")):
+            if "." not in normalized and ":" not in normalized and normalized != "localhost":
+                normalized = f"{normalized}.onrender.com"
             normalized = f"https://{normalized}"
         self.base_url = normalized
 

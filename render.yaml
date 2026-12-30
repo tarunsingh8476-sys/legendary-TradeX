@@ -45,10 +45,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: TRADEX_BACKEND_URL
-        fromService:
-          type: web
-          name: tradex-backend
-          property: host
+        value: "https://tradex-backend-2gg3.onrender.com"
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL

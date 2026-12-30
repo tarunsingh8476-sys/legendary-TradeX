@@ -8,6 +8,7 @@ from app.agent import _format_sse_data
 from app.config import Settings
 from app.memory import ConversationMemoryStore
 from app.rag import search_knowledge_base
+from app.tradex_client import TradeXBackendClient
 
 
 class TestAiService(unittest.TestCase):
@@ -67,6 +68,24 @@ class TestAiService(unittest.TestCase):
     def test_sse_multiline_formatting(self):
         payload = _format_sse_data("Line 1\nLine 2")
         self.assertEqual(payload, "data: Line 1\ndata: Line 2\n\n")
+
+    def test_backend_client_normalizes_render_slug_and_urls(self):
+        self.assertEqual(
+            TradeXBackendClient("tradex-backend-2gg3").base_url,
+            "https://tradex-backend-2gg3.onrender.com",
+        )
+        self.assertEqual(
+            TradeXBackendClient("tradex-backend-2gg3.onrender.com/").base_url,
+            "https://tradex-backend-2gg3.onrender.com",
+        )
+        self.assertEqual(
+            TradeXBackendClient("http://backend:8080/").base_url,
+            "http://backend:8080",
+        )
+        self.assertEqual(
+            TradeXBackendClient("https://tradex-backend-2gg3.onrender.com/").base_url,
+            "https://tradex-backend-2gg3.onrender.com",
+        )
 
 
 if __name__ == "__main__":
