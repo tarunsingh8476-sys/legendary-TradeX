@@ -1,8 +1,10 @@
 # TradeX — Simulated Stock Paper-Trading Platform
 
+**Live Demo:** [https://tradex-frontend-kappa.vercel.app](https://tradex-frontend-kappa.vercel.app)
+
 **TradeX** is a full-stack simulated stock paper-trading platform, built for practicing equity trading, order management, portfolio analytics, and AI-assisted market research using virtual money (`₹1,00,000` starter balance).
 
- All stock prices, wallet balances, orders, and trades in TradeX are simulated for educational and demonstration purposes. No real money or real brokerage transactions are involved.
+All stock prices, wallet balances, orders, and trades in TradeX are simulated for educational and demonstration purposes. No real money or real brokerage transactions are involved.
 
 ---
 
@@ -13,7 +15,7 @@
 - **Caching & Messaging:** Redis 7 (Cache-Aside & Pub/Sub)
 - **AI Sidecar:** Python 3.11+, FastAPI, Google Agent Development Kit (`google-adk`), Gemini API
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Recharts, STOMP WebSockets, Axios, React Router
-- **Containerization:** Docker, Docker Compose
+- **Containerization & Cloud Deployment:** Docker, Docker Compose, Render Blueprint (`render.yaml`), Vercel (Frontend SPA), Neon (Managed PostgreSQL 16), Upstash (Managed TLS Redis)
 
 ---
 
@@ -25,4 +27,4 @@
 - **Redis & STOMP WebSockets (Caching & Real-Time Updates):** Implements Cache-Aside (`@Cacheable`) with TTLs and `@CacheEvict` invalidation for stock details and user watchlists. Uses a scheduled market simulator (`@Scheduled`) and Spring application events to match pending limit orders and publish price ticks via Redis Pub/Sub to WebSocket/STOMP subscribers (`/topic/market-ticks` and `/topic/trades`).
 - **Python FastAPI + Google ADK (Read-Only AI Assistant):** Runs as an isolated AI sidecar behind Spring Boot (`/api/ai/**`) with Server-Sent Events (SSE) streaming. Verifies the caller's Spring Boot JWT and delegates read-only tools via ADK `ToolContext` to analyze stocks, holdings, portfolio P&L, and order history without exposing write or trading actions.
 - **React, TypeScript & Tailwind CSS (Frontend):** Provides the full paper-trading web interface including landing, login/registration, optional 6-digit email OTP verification, Google Sign-In/Sign-Up, invisible reCAPTCHA v3, Axios JWT refresh handling, live STOMP WebSocket market ticks, Recharts stock and portfolio charts, watchlists, idempotent buy/sell order execution, virtual wallet and ledger views, read-only AI assistant chat (with SSE streaming), notifications, profile, and role-based admin controls.
-- **Docker & Docker Compose:** Packages the Spring Boot backend (multi-stage Maven/JRE build) and Python AI service alongside PostgreSQL and Redis with healthchecks and service networking.
+- **Docker & Cloud Deployment:** Packages the Spring Boot backend (multi-stage Maven/JRE build) and Python AI service alongside PostgreSQL and Redis for local Docker Compose, and deploys live across Vercel (`tradex-frontend`), Render Docker Blueprint (`tradex-backend` & `tradex-ai-python`), Neon PostgreSQL (direct TCP), and Upstash Redis (`rediss://` TLS).
