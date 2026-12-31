@@ -14,6 +14,7 @@ import { extractErrorMessage } from '../api/client';
 import { marketApi, watchlistApi } from '../api/services';
 import { Navbar } from '../components/Navbar';
 import { OrderTicket } from '../components/OrderTicket';
+import { StockAvatar } from '../components/StockAvatar';
 import { useMarket } from '../context/MarketContext';
 import { useTheme } from '../context/ThemeContext';
 import type { Stock, WatchlistSummary } from '../types/api';
@@ -104,17 +105,20 @@ export function StockDetailPage() {
             <div className="space-y-6 lg:col-span-2">
               <div className="card-elevated border-t-4 border-t-indigo-600 p-6">
                 <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <h1 className="text-2xl font-bold text-slate-900">{stock.symbol}</h1>
-                      <span className="rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
-                        {stock.sector}
-                      </span>
-                      <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
-                        Simulated Quote
-                      </span>
+                  <div className="flex items-center gap-3.5">
+                    <StockAvatar symbol={stock.symbol} sector={stock.sector} size="lg" />
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h1 className="text-2xl font-extrabold text-slate-900">{stock.symbol}</h1>
+                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold text-indigo-700">
+                          {stock.sector}
+                        </span>
+                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                          Simulated Quote
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm text-slate-600">{stock.companyName}</p>
                     </div>
-                    <p className="mt-1 text-sm text-slate-600">{stock.companyName}</p>
                   </div>
 
                   <div className="text-right">

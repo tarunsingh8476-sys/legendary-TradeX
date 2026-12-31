@@ -101,14 +101,14 @@ export function AdminPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 flex items-center gap-3.5 rounded-2xl p-6 text-white shadow-hero">
-          <div className="glass-pill flex h-11 w-11 items-center justify-center rounded-xl text-amber-300">
+        <header className="hero-gradient hero-mesh mb-6 flex items-center gap-3.5 overflow-hidden rounded-3xl p-6 text-white">
+          <div className="glass-pill shape-shield flex h-12 w-12 items-center justify-center text-amber-300">
             <Shield className="h-5 w-5" />
           </div>
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">Admin Control Dashboard</h1>
-            <p className="text-sm text-indigo-100/90">
-              Platform metrics, user account controls, and simulated stock price management.
+            <p className="text-sm text-white/85">
+              Platform overview, member controls, and simulated stock price management.
             </p>
           </div>
         </header>

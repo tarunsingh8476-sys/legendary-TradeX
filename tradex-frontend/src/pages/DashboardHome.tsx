@@ -11,8 +11,10 @@ import {
   TrendingUp,
   Wallet as WalletIcon,
 } from 'lucide-react';
+import { AllocationRing } from '../components/AllocationRing';
 import { Navbar } from '../components/Navbar';
 import { Sparkline } from '../components/Sparkline';
+import { StockAvatar } from '../components/StockAvatar';
 import { useAuth } from '../context/AuthContext';
 import { useMarket } from '../context/MarketContext';
 import { orderApi, portfolioApi, walletApi } from '../api/services';
@@ -56,25 +58,37 @@ export function DashboardHome() {
     .sort((a, b) => Math.abs(b.changePercentage) - Math.abs(a.changePercentage))
     .slice(0, 6);
 
+  const advancers = stocksList.filter((s) => s.changePercentage >= 0).length;
+  const decliners = Math.max(0, stocksList.length - advancers);
+  const advancePct = stocksList.length > 0 ? Math.round((advancers / stocksList.length) * 100) : 50;
+
   return (
     <div className="min-h-screen">
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Signature Indigo Terminal Hero Banner */}
-        <header className="hero-gradient relative mb-7 overflow-hidden rounded-3xl p-6 text-white shadow-hero sm:p-8">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl" />
+        {/* Signature Terminal Hero Banner */}
+        <header className="hero-gradient hero-mesh relative mb-7 overflow-hidden rounded-3xl p-6 text-white sm:p-8">
+          <svg
+            className="pointer-events-none absolute -right-14 -top-14 h-56 w-56 opacity-20"
+            viewBox="0 0 240 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="120" cy="120" r="105" stroke="white" strokeWidth="1" strokeDasharray="5 6" />
+            <polygon points="120,25 202,72 202,168 120,215 38,168 38,72" stroke="white" strokeWidth="1" />
+          </svg>
           <div className="relative flex flex-wrap items-center justify-between gap-5">
             <div>
-              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+              <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white/95">
                 <Sparkles className="h-3 w-3 text-amber-300" />
-                Paper Trading Terminal • Simulated Market
+                Paper Trading Workspace • Simulated Market
               </span>
               <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
                 Welcome back, {user?.fullName}
               </h1>
-              <p className="mt-1 text-sm text-indigo-100/85">
-                Track live WebSocket price ticks, manage limit orders, and review your portfolio P&amp;L.
+              <p className="mt-1 text-sm text-white/85">
+                Monitor live market moves, manage limit targets, and review your portfolio allocation.
               </p>
             </div>
 
@@ -180,12 +194,77 @@ export function DashboardHome() {
           </div>
         </div>
 
+        {/* Visual Allocation & Market Breadth Strip */}
+        <section className="mt-6 grid gap-4 lg:grid-cols-12">
+          <div className="card-elevated flex items-center gap-5 p-5 lg:col-span-5">
+            <AllocationRing
+              invested={Number(summary?.currentPortfolioValue ?? 0)}
+              cash={Number(wallet?.availableBalance ?? 0)}
+              size={92}
+            />
+            <div className="min-w-0 flex-1 space-y-2">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                Capital Allocation
+              </p>
+              <div className="flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+                  <span className="h-2.5 w-2.5 rounded-full bg-indigo-600" />
+                  Invested Equity
+                </span>
+                <span className="font-mono font-bold text-slate-900">
+                  {formatINR(summary?.currentPortfolioValue)}
+                </span>
+              </div>
+              <div className="flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700">
+                  <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                  Available Cash
+                </span>
+                <span className="font-mono font-bold text-slate-900">
+                  {formatINR(wallet?.availableBalance)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="card-elevated flex flex-col justify-center p-5 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                  Simulated Market Breadth
+                </p>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Live ratio of advancing vs declining equities across TradeX
+                </p>
+              </div>
+              <div className="flex items-center gap-3 font-mono text-xs font-bold">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-emerald-700">
+                  ▲ {advancers} Advancing
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-rose-700">
+                  ▼ {decliners} Declining
+                </span>
+              </div>
+            </div>
+            <div className="mt-3.5 flex h-3 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-l-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-500"
+                style={{ width: `${advancePct}%` }}
+              />
+              <div
+                className="h-full rounded-r-full bg-gradient-to-r from-rose-400 to-rose-500 transition-all duration-500"
+                style={{ width: `${100 - advancePct}%` }}
+              />
+            </div>
+          </div>
+        </section>
+
         {/* Live Simulated Market Movers */}
         <section className="mt-8">
           <div className="mb-3.5 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Live Market Watch</h2>
-              <p className="text-xs text-slate-500">Top movers refreshed automatically every 5 seconds</p>
+              <p className="text-xs text-slate-500">Top simulated movers updating automatically</p>
             </div>
             <Link to="/market" className="text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline">
               View All Stocks →
@@ -208,17 +287,20 @@ export function DashboardHome() {
                         : ''
                   }`}
                 >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <Link
-                        to={`/market/${stock.symbol}`}
-                        className="text-base font-extrabold text-slate-900 transition hover:text-indigo-600"
-                      >
-                        {stock.symbol}
-                      </Link>
-                      <p className="text-xs text-slate-500 line-clamp-1">{stock.companyName}</p>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <StockAvatar symbol={stock.symbol} sector={stock.sector} size="md" />
+                      <div className="min-w-0">
+                        <Link
+                          to={`/market/${stock.symbol}`}
+                          className="text-base font-extrabold text-slate-900 transition hover:text-indigo-600"
+                        >
+                          {stock.symbol}
+                        </Link>
+                        <p className="text-xs text-slate-500 line-clamp-1">{stock.companyName}</p>
+                      </div>
                     </div>
-                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
+                    <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700">
                       {stock.sector}
                     </span>
                   </div>

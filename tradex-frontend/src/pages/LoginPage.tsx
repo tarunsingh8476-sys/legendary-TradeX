@@ -146,20 +146,20 @@ export function LoginPage() {
 
       <main className="mx-auto max-w-lg px-4 py-10 sm:py-14">
         {/* Signature Indigo Hero Card Header */}
-        <header className="hero-gradient mb-5 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-5 overflow-hidden rounded-3xl p-6 text-white">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
               <Sparkles className="h-3 w-3 text-amber-300" />
-              TradeX Terminal
+              TradeX Workspace
             </span>
             <span className="keep-white inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-900">
               <Lock className="h-3 w-3 text-indigo-600" />
-              JWT Secured
+              Encrypted Sign-In
             </span>
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight">Welcome Back</h1>
-          <p className="mt-1 text-sm text-indigo-100/90">
-            Sign in to access your simulated stock portfolio, live ticks, and AI analyst.
+          <p className="mt-1 text-sm text-white/85">
+            Sign in to access your simulated portfolio, live market pulse, and AI copilot.
           </p>
         </header>
 

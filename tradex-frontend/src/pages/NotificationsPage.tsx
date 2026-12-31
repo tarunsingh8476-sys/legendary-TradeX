@@ -11,12 +11,12 @@ export function NotificationsPage() {
       <Navbar />
 
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">Notifications &amp; Live Alerts</h1>
-            <p className="mt-1 flex items-center gap-2 text-sm text-indigo-100/90">
+            <p className="mt-1 flex items-center gap-2 text-sm text-white/85">
               <Radio className={`h-4 w-4 ${wsConnected ? 'text-emerald-300' : 'text-amber-300'}`} />
-              WebSocket /topic/trades stream: {wsConnected ? 'Connected' : 'Reconnecting...'} ({unreadCount} unread)
+              Live Trade Alerts: {wsConnected ? 'Active' : 'Reconnecting...'} ({unreadCount} unread)
             </p>
           </div>
 

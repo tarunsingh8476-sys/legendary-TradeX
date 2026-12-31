@@ -81,11 +81,11 @@ export function PortfolioPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">Portfolio &amp; Holdings</h1>
-            <p className="mt-1 text-sm text-indigo-100/90">
-              Live valuations, weighted-average buy price, and unrealized vs realized P&amp;L.
+            <p className="mt-1 text-sm text-white/85">
+              Live valuations, average cost basis, and unrealized vs realized returns.
             </p>
           </div>
           <Link

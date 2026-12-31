@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext';
 import { useMarket } from '../context/MarketContext';
 import { useTheme } from '../context/ThemeContext';
 import { formatINR, formatPercent } from '../utils/format';
+import { StockAvatar } from './StockAvatar';
 
 export const OPEN_COMMAND_PALETTE_EVENT = 'tradex:open-command-palette';
 
@@ -107,9 +108,9 @@ export function CommandPalette() {
         { to: '/watchlists', title: 'Watchlists', subtitle: 'Manage your tracked symbols', icon: Star },
         { to: '/portfolio', title: 'Portfolio & P&L', subtitle: 'Holdings chart & valuations', icon: Briefcase },
         { to: '/orders', title: 'Orders', subtitle: 'Pending limit orders & history', icon: ClipboardList },
-        { to: '/trades', title: 'Executed Trades', subtitle: 'Matched fills & ledger references', icon: ClipboardList },
-        { to: '/wallet', title: 'Virtual Wallet', subtitle: 'Simulated balance & double-entry ledger', icon: Wallet },
-        { to: '/ai', title: 'AI Research Analyst', subtitle: 'Read-only Google ADK Gemini assistant', icon: Bot },
+        { to: '/trades', title: 'Executed Trades', subtitle: 'Completed buy & sell fills', icon: ClipboardList },
+        { to: '/wallet', title: 'Virtual Wallet', subtitle: 'Virtual cash & balance statements', icon: Wallet },
+        { to: '/ai', title: 'AI Copilot', subtitle: 'Read-only portfolio & market analyst', icon: Bot },
         { to: '/notifications', title: 'Notifications', subtitle: 'Recent alerts and trade events', icon: Bell },
         { to: '/profile', title: 'Profile & Security', subtitle: 'Account details & settings', icon: User },
       ];
@@ -301,6 +302,12 @@ export function CommandPalette() {
                                 style={{
                                   background: `linear-gradient(135deg, ${item.swatch[0]}, ${item.swatch[1]})`,
                                 }}
+                              />
+                            ) : item.quickTradeSymbol ? (
+                              <StockAvatar
+                                symbol={item.quickTradeSymbol}
+                                sector={item.subtitle.split('•')[1]?.trim()}
+                                size="sm"
                               />
                             ) : (
                               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-indigo-600">

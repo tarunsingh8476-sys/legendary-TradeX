@@ -38,10 +38,10 @@ export function TradesPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-6 overflow-hidden rounded-3xl p-6 text-white">
           <h1 className="text-2xl font-extrabold tracking-tight">Executed Trade History</h1>
-          <p className="mt-1 text-sm text-indigo-100/90">
-            Immutable trade execution receipts linked to your completed orders.
+          <p className="mt-1 text-sm text-white/85">
+            Completed buy and sell trade receipts with realized P&amp;L summaries.
           </p>
         </header>
 

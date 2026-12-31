@@ -122,11 +122,7 @@ export function GoogleSignInButton({
   }, [enabled, clientId, text]);
 
   if (!enabled || !clientId) {
-    return (
-      <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-center text-xs text-slate-500">
-        Google Sign-In unavailable in local mode — configure <code className="font-mono text-slate-700">GOOGLE_CLIENT_ID</code> to enable.
-      </div>
-    );
+    return null;
   }
 
   if (scriptError) {

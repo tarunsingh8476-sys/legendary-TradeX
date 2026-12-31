@@ -12,6 +12,20 @@ interface DisplayMessage extends AiMessage {
   liveLlmUsed?: boolean;
 }
 
+const TOOL_LABELS: Record<string, string> = {
+  get_wallet_balance: 'Checked Wallet',
+  get_portfolio_summary: 'Analyzed Portfolio',
+  get_user_holdings: 'Reviewed Holdings',
+  get_recent_orders: 'Reviewed Orders',
+  search_stocks: 'Scanned Market',
+  get_stock_details: 'Inspected Quote',
+  search_tradex_knowledge: 'Referenced Guide',
+};
+
+function formatToolLabel(name: string): string {
+  return TOOL_LABELS[name] || name.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 const SAMPLE_PROMPTS = [
   'Analyze my current portfolio and P&L',
   'Check my virtual wallet balance and recent orders',
@@ -143,7 +157,7 @@ export function AiAssistantPage() {
       setError(
         extractErrorMessage(
           err,
-          'AI Assistant unavailable. Ensure tradex-ai-python sidecar is running on port 8000.'
+          'AI Copilot is temporarily busy. Please try again in a few seconds.'
         )
       );
     } finally {
@@ -161,22 +175,27 @@ export function AiAssistantPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
-          <div>
-            <h1 className="text-2xl font-extrabold tracking-tight">TradeX AI Research Assistant</h1>
-            <p className="mt-1 text-xs text-indigo-100/90 sm:text-sm">
-              Powered by Python FastAPI + Google ADK — strictly read-only portfolio, stock &amp; order analysis.
-            </p>
+        <header className="hero-gradient hero-mesh mb-5 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white">
+          <div className="flex items-center gap-3.5">
+            <div className="glass-pill shape-diamond flex h-12 w-12 shrink-0 items-center justify-center text-amber-200">
+              <Bot className="h-5 w-5" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold tracking-tight">TradeX AI Copilot</h1>
+              <p className="mt-0.5 text-xs text-white/85 sm:text-sm">
+                Your personal read-only assistant for portfolio insights, stock quotes &amp; market concepts.
+              </p>
+            </div>
           </div>
 
-          <label className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold text-white">
+          <label className="glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white">
             <input
               type="checkbox"
               checked={useStreaming}
               onChange={(e) => setUseStreaming(e.target.checked)}
               className="rounded text-indigo-600"
             />
-            SSE Streaming Mode
+            Live Typing Stream
           </label>
         </header>
 
@@ -238,12 +257,12 @@ export function AiAssistantPage() {
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center text-center">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+                  <div className="shape-hex mb-3 flex h-14 w-14 items-center justify-center bg-indigo-50 text-indigo-600">
                     <Bot className="h-6 w-6" />
                   </div>
-                  <h2 className="text-base font-bold text-slate-900">Ask about stocks, holdings, or P&amp;L</h2>
+                  <h2 className="text-base font-extrabold text-slate-900">Ask about stocks, holdings, or P&amp;L</h2>
                   <p className="mt-1 max-w-md text-xs text-slate-500">
-                    Your JWT identity is verified so the assistant only reads your own portfolio and simulated market quotes.
+                    Private to your account — reads only your own simulated portfolio, wallet, and live market quotes.
                   </p>
                   <div className="mt-5 flex max-w-xl flex-wrap justify-center gap-2">
                     {SAMPLE_PROMPTS.map((p) => (
@@ -287,9 +306,9 @@ export function AiAssistantPage() {
                           {m.toolsUsed.map((tool) => (
                             <span
                               key={tool}
-                              className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-600 border border-slate-200"
+                              className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600"
                             >
-                              {tool}
+                              {formatToolLabel(tool)}
                             </span>
                           ))}
                         </div>
@@ -303,13 +322,13 @@ export function AiAssistantPage() {
                         <span>{formatDateTime(m.createdAt)}</span>
                         {!isUser && m.liveLlmUsed !== undefined && (
                           <span
-                            className={`rounded px-1.5 py-0.5 font-medium ${
+                            className={`rounded-full px-2 py-0.5 font-semibold ${
                               m.liveLlmUsed
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : 'bg-amber-50 text-amber-700'
                             }`}
                           >
-                            {m.liveLlmUsed ? 'Live Gemini' : 'Demo Mode'}
+                            {m.liveLlmUsed ? 'AI Copilot' : 'Quick Summary'}
                           </span>
                         )}
                       </div>
@@ -334,7 +353,7 @@ export function AiAssistantPage() {
                 maxLength={2000}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Google ADK AI about your portfolio, RELIANCE, or trading concepts..."
+                placeholder="Ask TradeX Copilot about your portfolio, RELIANCE, or trading concepts..."
                 className="input-refined flex-1"
               />
               <button

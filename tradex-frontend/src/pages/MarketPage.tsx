@@ -4,6 +4,7 @@ import { Activity, AlertCircle, Check, Plus, Search, Zap } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { marketApi, watchlistApi } from '../api/services';
 import { Navbar } from '../components/Navbar';
+import { StockAvatar } from '../components/StockAvatar';
 import { useMarket } from '../context/MarketContext';
 import type { PageResponse, Stock, WatchlistSummary } from '../types/api';
 import { formatINR, formatPercent, pnlColorClass } from '../utils/format';
@@ -94,11 +95,11 @@ export function MarketPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">Market Overview</h1>
-            <p className="mt-1 text-sm text-indigo-100/90">
-              Simulated equity prices updating live every 5 seconds via Redis Pub/Sub &amp; WebSockets.
+            <p className="mt-1 text-sm text-white/85">
+              Simulated equity prices updating continuously — click any symbol to inspect charts or trade.
             </p>
           </div>
 
@@ -108,9 +109,33 @@ export function MarketPage() {
             className="hero-cta-primary px-4 py-2.5 text-xs disabled:opacity-60"
           >
             <Zap className="h-4 w-4 text-amber-500" />
-            {simulating ? 'Simulating Tick...' : 'Trigger Market Tick'}
+            {simulating ? 'Refreshing Prices...' : 'Refresh Simulated Prices'}
           </button>
         </header>
+
+        {/* Interactive Sector Pill Bar */}
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {SECTORS.map((sec) => {
+            const active = sector === sec;
+            return (
+              <button
+                key={sec || 'ALL'}
+                type="button"
+                onClick={() => {
+                  setSector(sec);
+                  setPage(0);
+                }}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'border border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-indigo-700'
+                }`}
+              >
+                {sec || 'All Sectors'}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Search & Filter Controls */}
         <div className="card-elevated mb-5 grid gap-3 p-4 sm:grid-cols-3">
@@ -212,13 +237,18 @@ export function MarketPage() {
                     return (
                       <tr key={live.id} className="hover:bg-slate-50/70">
                         <td className="px-4 py-3.5">
-                          <Link
-                            to={`/market/${live.symbol}`}
-                            className="font-bold text-slate-900 hover:text-orange-600"
-                          >
-                            {live.symbol}
-                          </Link>
-                          <p className="text-xs text-slate-500">{live.companyName}</p>
+                          <div className="flex items-center gap-3">
+                            <StockAvatar symbol={live.symbol} sector={live.sector} size="sm" />
+                            <div>
+                              <Link
+                                to={`/market/${live.symbol}`}
+                                className="font-bold text-slate-900 hover:text-indigo-600"
+                              >
+                                {live.symbol}
+                              </Link>
+                              <p className="text-xs text-slate-500">{live.companyName}</p>
+                            </div>
+                          </div>
                         </td>
                         <td className="px-4 py-3.5">
                           <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">

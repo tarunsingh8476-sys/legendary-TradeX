@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertCircle, CheckCircle2, KeyRound, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
 import { extractErrorMessage } from '../api/client';
 import { orderApi, walletApi } from '../api/services';
 import { useMarket } from '../context/MarketContext';
 import type { Order, OrderSide, OrderType, Stock, Wallet } from '../types/api';
 import { createIdempotencyKey, formatINR } from '../utils/format';
+import { StockAvatar } from './StockAvatar';
 
 interface OrderTicketProps {
   stock: Stock;
@@ -100,16 +101,19 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
 
   return (
     <div className="card-elevated overflow-hidden">
-      <div className="hero-gradient px-5 py-4 text-white">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-base font-extrabold tracking-tight">{stock.symbol}</h3>
-            <p className="mt-0.5 font-mono text-xs text-indigo-100">
-              Live quote: {formatINR(stock.currentPrice)}
-            </p>
+      <div className="hero-gradient hero-mesh px-5 py-4 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <StockAvatar symbol={stock.symbol} sector={stock.sector} size="sm" />
+            <div>
+              <h3 className="text-base font-extrabold tracking-tight">{stock.symbol}</h3>
+              <p className="mt-0.5 font-mono text-xs text-white/85">
+                Live quote: {formatINR(stock.currentPrice)}
+              </p>
+            </div>
           </div>
-          <span className="glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-100">
-            Simulated
+          <span className="glass-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+            Paper Trade
           </span>
         </div>
       </div>
@@ -163,14 +167,32 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700">Quantity (Shares)</label>
+          <div className="flex items-center justify-between">
+            <label className="block text-xs font-semibold text-slate-700">Quantity (Shares)</label>
+            <div className="flex items-center gap-1">
+              {[1, 5, 10, 25].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setQuantity(String(preset))}
+                  className={`rounded-md px-2 py-0.5 font-mono text-[10px] font-bold transition ${
+                    qtyNum === preset
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-700'
+                  }`}
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
           <input
             type="number"
             min={1}
             max={100000}
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
-            className="input-refined mt-1 font-mono font-semibold"
+            className="input-refined mt-1.5 font-mono font-semibold"
           />
         </div>
 
@@ -189,7 +211,7 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
           />
         </div>
 
-        <div className="space-y-1.5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-3.5 text-xs">
+        <div className="surface-accent-strip space-y-1.5 rounded-xl p-3.5 text-xs">
           <div className="flex justify-between text-slate-600">
             <span>Estimated Order Value</span>
             <span className="font-mono font-bold text-slate-900">{formatINR(estimatedTotal)}</span>
@@ -200,9 +222,9 @@ export function OrderTicket({ stock, initialSide = 'BUY', onSuccess }: OrderTick
               <span className="font-mono font-semibold text-emerald-700">{formatINR(wallet.availableBalance)}</span>
             </div>
           )}
-          <div className="flex items-center gap-1 pt-1 text-[10px] text-slate-400">
-            <KeyRound className="h-3 w-3 shrink-0" />
-            <span className="truncate font-mono">Idempotency-Key: {idempotencyKeyRef.current}</span>
+          <div className="flex items-center gap-1.5 pt-1 text-[11px] text-slate-500">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            <span>Duplicate-order protection active • 100% simulated funds</span>
           </div>
         </div>
 

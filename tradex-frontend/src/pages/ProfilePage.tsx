@@ -13,17 +13,17 @@ export function ProfilePage() {
       <Navbar />
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
-          <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Appearance Settings</h1>
-          <p className="mt-1 text-sm text-indigo-100/90">
-            Account details from Spring Security (`/api/auth/me`) and live terminal color themes.
+        <header className="hero-gradient hero-mesh mb-6 overflow-hidden rounded-3xl p-6 text-white">
+          <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Workspace Preferences</h1>
+          <p className="mt-1 text-sm text-white/85">
+            Manage your account overview, security status, and personalized color themes.
           </p>
         </header>
 
         <div className="card-elevated space-y-6 p-6">
           <div className="flex items-center gap-4 border-b border-slate-100 pb-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
-              <UserIcon className="h-7 w-7" />
+            <div className="shape-hex flex h-14 w-14 items-center justify-center bg-indigo-50 text-indigo-600">
+              <UserIcon className="h-6 w-6" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-slate-900">{user?.fullName}</h2>
@@ -35,17 +35,21 @@ export function ProfilePage() {
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                 <Shield className="h-4 w-4 text-indigo-600" />
-                Account Role
+                Account Tier
               </div>
-              <p className="mt-1.5 text-sm font-bold text-slate-900">{user?.role}</p>
+              <p className="mt-1.5 text-sm font-bold text-slate-900">
+                {user?.role === 'ROLE_ADMIN' ? 'Workspace Administrator' : 'Standard Trader'}
+              </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
                 <KeyRound className="h-4 w-4 text-blue-600" />
-                Authentication Provider
+                Sign-In Method
               </div>
-              <p className="mt-1.5 text-sm font-bold text-slate-900">{user?.authProvider || 'LOCAL'}</p>
+              <p className="mt-1.5 text-sm font-bold text-slate-900">
+                {user?.authProvider === 'GOOGLE' ? 'Google Account' : 'Email & Password'}
+              </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -69,7 +73,7 @@ export function ProfilePage() {
 
           <div className="flex items-center justify-between border-t border-slate-100 pt-5">
             <p className="text-xs text-slate-500">
-              JWT tokens automatically refresh every 15 minutes while signed in.
+              Your session stays securely signed in automatically while you trade.
             </p>
             <button
               onClick={logout}

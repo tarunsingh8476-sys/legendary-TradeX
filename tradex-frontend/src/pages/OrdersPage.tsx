@@ -67,11 +67,11 @@ export function OrdersPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-6 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-3xl p-6 text-white">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight">Order Book</h1>
-            <p className="mt-1 text-sm text-indigo-100/90">
-              View pending limit orders, executed market/limit orders, cancellations, and rejection reasons.
+            <p className="mt-1 text-sm text-white/85">
+              Track active limit targets, filled market orders, cancellations, and order notes.
             </p>
           </div>
           <Link

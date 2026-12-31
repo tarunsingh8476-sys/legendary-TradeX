@@ -155,9 +155,9 @@ export function RegisterPage() {
 
       <main className="mx-auto max-w-lg px-4 py-10 sm:py-12">
         {/* Signature Indigo Hero Card Header */}
-        <header className="hero-gradient mb-5 rounded-2xl p-6 text-white shadow-hero">
+        <header className="hero-gradient hero-mesh mb-5 overflow-hidden rounded-3xl p-6 text-white">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-indigo-100">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
               <Sparkles className="h-3 w-3 text-amber-300" />
               Paper Trading Account
             </span>
@@ -166,8 +166,8 @@ export function RegisterPage() {
             </span>
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight">Open Free TradeX Account</h1>
-          <p className="mt-1 text-sm text-indigo-100/90">
-            Zero real money required — start with virtual cash and live simulated stock ticks.
+          <p className="mt-1 text-sm text-white/85">
+            Zero real money required — start practicing with virtual funds and live simulated markets.
           </p>
         </header>
 
@@ -257,17 +257,17 @@ export function RegisterPage() {
                 </div>
 
                 {/* Virtual Wallet Welcome Summary Strip */}
-                <div className="flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/70 px-4 py-3">
+                <div className="surface-accent-strip flex items-center justify-between rounded-2xl px-4 py-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-indigo-600 shadow-sm">
+                    <div className="shape-hex flex h-9 w-9 items-center justify-center bg-indigo-600 text-white shadow-sm">
                       <Wallet className="h-4 w-4" />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900">Opening Virtual Bonus</p>
-                      <p className="text-[11px] text-slate-500">Auto-credited via double-entry ledger</p>
+                      <p className="text-[11px] text-slate-500">Credited instantly to your paper wallet</p>
                     </div>
                   </div>
-                  <span className="font-mono text-sm font-extrabold text-emerald-700">₹1,00,000.00</span>
+                  <span className="font-mono text-sm font-extrabold text-emerald-600">₹1,00,000.00</span>
                 </div>
 
                 <button

@@ -101,10 +101,10 @@ export function WalletPage() {
       <Navbar />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
-          <h1 className="text-2xl font-extrabold tracking-tight">Virtual Wallet &amp; Audit Ledger</h1>
-          <p className="mt-1 text-sm text-indigo-100/90">
-            Simulated INR funds protected by ACID transactions, pessimistic row locks, and an immutable double-entry ledger.
+        <header className="hero-gradient hero-mesh mb-6 overflow-hidden rounded-3xl p-6 text-white">
+          <h1 className="text-2xl font-extrabold tracking-tight">Virtual Wallet &amp; Statements</h1>
+          <p className="mt-1 text-sm text-white/85">
+            Manage your simulated paper-trading funds, instant top-ups, and complete balance history.
           </p>
         </header>
 
@@ -251,7 +251,7 @@ export function WalletPage() {
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              Immutable Ledger Entries
+              Account Statements
             </button>
           </div>
 
