@@ -138,7 +138,7 @@ export function MarketPage() {
         </div>
 
         {/* Search & Filter Controls */}
-        <div className="card-elevated mb-5 grid gap-3 p-4 sm:grid-cols-3">
+        <div className="card-elevated mb-5 grid gap-3 p-4 md:grid-cols-3">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
             <input

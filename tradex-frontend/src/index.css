@@ -474,6 +474,7 @@ html.dark .bg-slate-50\/70 {
 }
 
 html.dark .bg-slate-100,
+html.dark .disabled\:bg-slate-100:disabled,
 html.dark .hover\:bg-slate-100:hover,
 html.dark .hover\:bg-slate-100\/90:hover {
   background-color: var(--surface-muted) !important;
