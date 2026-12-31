@@ -12,6 +12,7 @@ import {
   Wallet as WalletIcon,
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
+import { Sparkline } from '../components/Sparkline';
 import { useAuth } from '../context/AuthContext';
 import { useMarket } from '../context/MarketContext';
 import { orderApi, portfolioApi, walletApi } from '../api/services';
@@ -20,7 +21,7 @@ import { formatDateTime, formatINR, formatPercent, pnlColorClass } from '../util
 
 export function DashboardHome() {
   const { user } = useAuth();
-  const { stocksList, tickDirections, tradeRevision, openOrderModal } = useMarket();
+  const { stocksList, priceHistory, tickDirections, tradeRevision, openOrderModal } = useMarket();
 
   const [summary, setSummary] = useState<PortfolioSummary | null>(null);
   const [wallet, setWallet] = useState<Wallet | null>(null);
@@ -94,7 +95,7 @@ export function DashboardHome() {
               </Link>
               <Link
                 to="/market"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                className="hero-cta-primary px-4 py-2.5 text-xs"
               >
                 Explore Market
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -113,7 +114,7 @@ export function DashboardHome() {
               </span>
             </div>
             <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
-              {loading ? '...' : formatINR(summary?.totalAccountValue)}
+              {loading ? <span className="skeleton-shimmer inline-block h-7 w-32 rounded-lg align-middle" /> : formatINR(summary?.totalAccountValue)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Holdings ({summary?.holdingsCount ?? 0}) + Wallet
@@ -128,7 +129,7 @@ export function DashboardHome() {
               </span>
             </div>
             <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
-              {loading ? '...' : formatINR(wallet?.availableBalance)}
+              {loading ? <span className="skeleton-shimmer inline-block h-7 w-32 rounded-lg align-middle" /> : formatINR(wallet?.availableBalance)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Reserved: <span className="font-mono font-semibold text-slate-700">{formatINR(wallet?.reservedBalance)}</span>
@@ -143,7 +144,7 @@ export function DashboardHome() {
               </span>
             </div>
             <p className="mt-2.5 font-mono text-2xl font-extrabold tabular-nums text-slate-900">
-              {loading ? '...' : formatINR(summary?.currentPortfolioValue)}
+              {loading ? <span className="skeleton-shimmer inline-block h-7 w-32 rounded-lg align-middle" /> : formatINR(summary?.currentPortfolioValue)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Invested: <span className="font-mono font-semibold text-slate-700">{formatINR(summary?.totalInvestedValue)}</span>
@@ -168,7 +169,7 @@ export function DashboardHome() {
               )}
             </div>
             <p className={`mt-2.5 font-mono text-2xl font-extrabold tabular-nums ${pnlColorClass(summary?.totalUnrealizedPnL)}`}>
-              {loading ? '...' : formatINR(summary?.totalUnrealizedPnL, true)}
+              {loading ? <span className="skeleton-shimmer inline-block h-7 w-28 rounded-lg align-middle" /> : formatINR(summary?.totalUnrealizedPnL, true)}
             </p>
             <p className="mt-1 text-xs text-slate-500">
               {formatPercent(summary?.totalUnrealizedPnLPercentage)} • Realized:{' '}
@@ -195,14 +196,15 @@ export function DashboardHome() {
             {topMovers.map((stock) => {
               const dir = tickDirections[stock.symbol];
               const isPos = stock.changePercentage >= 0;
+              const historyValues = (priceHistory[stock.symbol] || []).map((pt) => pt.price);
               return (
                 <div
                   key={stock.symbol}
                   className={`card-interactive p-4 ${
                     dir === 'up'
-                      ? 'border-emerald-300 ring-2 ring-emerald-500/10'
+                      ? 'border-emerald-300 ring-2 ring-emerald-500/15'
                       : dir === 'down'
-                        ? 'border-rose-300 ring-2 ring-rose-500/10'
+                        ? 'border-rose-300 ring-2 ring-rose-500/15'
                         : ''
                   }`}
                 >
@@ -221,7 +223,7 @@ export function DashboardHome() {
                     </span>
                   </div>
 
-                  <div className="mt-4 flex items-end justify-between">
+                  <div className="mt-4 flex items-end justify-between gap-2">
                     <div>
                       <p className="font-mono text-lg font-bold tabular-nums text-slate-900">
                         {formatINR(stock.currentPrice)}
@@ -231,12 +233,15 @@ export function DashboardHome() {
                       </p>
                     </div>
 
-                    <button
-                      onClick={() => openOrderModal(stock.symbol, 'BUY')}
-                      className="rounded-xl bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200/70 transition hover:bg-indigo-600 hover:text-white"
-                    >
-                      Trade
-                    </button>
+                    <div className="flex flex-col items-end gap-2">
+                      <Sparkline values={historyValues} positive={isPos} width={84} height={24} />
+                      <button
+                        onClick={() => openOrderModal(stock.symbol, 'BUY')}
+                        className="rounded-xl bg-indigo-50 px-3.5 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200/70 transition hover:bg-indigo-600 hover:text-white"
+                      >
+                        Trade
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
