@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useMarket } from '../context/MarketContext';
+import { BrandMark } from './BrandMark';
 import { openCommandPalette } from './CommandPalette';
 import { MarketTickerBar } from './MarketTickerBar';
 import { ThemeSwitcher } from './ThemeSwitcher';
@@ -50,12 +51,7 @@ export function Navbar() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5">
             <Link to={isAuthenticated ? '/dashboard' : '/'} className="group flex items-center gap-2.5 shrink-0">
-              <div
-                className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-md transition group-hover:scale-105"
-                style={{ background: 'var(--hero-gradient)' }}
-              >
-                <TrendingUp className="h-5 w-5" />
-              </div>
+              <BrandMark size={38} className="drop-shadow-sm transition duration-200 group-hover:scale-105" />
               <div className="flex items-baseline gap-1.5">
                 <span className="text-xl font-extrabold tracking-tight text-slate-900">
                   Trade<span className="text-indigo-600">X</span>
@@ -117,7 +113,7 @@ export function Navbar() {
                 </button>
 
                 <span
-                  title={wsConnected ? 'Live STOMP WebSocket connected' : 'Connecting to market feed'}
+                  title={wsConnected ? 'Live market prices streaming' : 'Reconnecting to live prices'}
                   className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-semibold 2xl:inline-flex ${
                     wsConnected
                       ? 'border-emerald-200 bg-emerald-50/90 text-emerald-700'

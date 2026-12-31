@@ -209,8 +209,55 @@
 
 @layer components {
   .hero-gradient {
+    position: relative;
     background: var(--hero-gradient);
     box-shadow: var(--shadow-hero);
+  }
+
+  .hero-mesh {
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, transparent 48%, rgba(255, 255, 255, 0.04) 100%);
+    background-size: 22px 22px, 100% 100%;
+  }
+
+  .shape-hex {
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  }
+
+  .shape-octagon {
+    clip-path: polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%);
+  }
+
+  .shape-chamfer {
+    clip-path: polygon(16% 0%, 100% 0%, 100% 84%, 84% 100%, 0% 100%, 0% 16%);
+  }
+
+  .shape-shield {
+    clip-path: polygon(50% 0%, 96% 16%, 92% 68%, 50% 100%, 8% 68%, 4% 16%);
+  }
+
+  .shape-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .bento-tile {
+    border-radius: 1.5rem;
+    border: 1px solid var(--border-color);
+    background: var(--surface);
+    box-shadow: var(--shadow-elevated);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 220ms ease;
+  }
+
+  .bento-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-elevated-hover);
+  }
+
+  .surface-accent-strip {
+    background: var(--accent-50);
+    border: 1px solid var(--accent-200);
   }
 
   .theme-navbar {
@@ -347,7 +394,8 @@
   color: var(--accent-500) !important;
 }
 
-[data-theme]:not([data-theme='indigo']) .bg-indigo-50 {
+[data-theme]:not([data-theme='indigo']) .bg-indigo-50,
+[data-theme]:not([data-theme='indigo']) .bg-indigo-50\/70 {
   background-color: var(--accent-50) !important;
 }
 
@@ -355,6 +403,7 @@
   background-color: var(--accent-600) !important;
 }
 
+[data-theme]:not([data-theme='indigo']) .border-indigo-100,
 [data-theme]:not([data-theme='indigo']) .border-indigo-200,
 [data-theme]:not([data-theme='indigo']) .border-indigo-200\/80 {
   border-color: var(--accent-200) !important;
