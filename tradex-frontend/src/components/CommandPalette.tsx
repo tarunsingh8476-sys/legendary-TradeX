@@ -187,7 +187,12 @@ export function CommandPalette() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return actions.slice(0, 14);
+    if (!q) {
+      const topStocks = actions.filter((a) => a.group === 'Stocks').slice(0, 5);
+      const topNav = actions.filter((a) => a.group === 'Navigate').slice(0, 5);
+      const allThemes = actions.filter((a) => a.group === 'Color Themes');
+      return [...topStocks, ...topNav, ...allThemes];
+    }
     return actions.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||

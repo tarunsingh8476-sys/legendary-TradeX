@@ -107,10 +107,10 @@ export function LandingPage() {
                       key={t.id}
                       type="button"
                       onClick={() => setTheme(t.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition ${
                         active
-                          ? 'keep-white bg-white text-slate-900 shadow-sm'
-                          : 'glass-pill text-white/90 hover:bg-white/20'
+                          ? 'keep-white !bg-white !text-slate-900 shadow-md ring-2 ring-white/40'
+                          : 'glass-pill !text-white hover:bg-white/25'
                       }`}
                     >
                       <span

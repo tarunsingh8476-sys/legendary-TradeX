@@ -199,7 +199,6 @@
     background-attachment: fixed;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
-    transition: background-color 220ms ease, color 180ms ease;
   }
 
   ::selection {
@@ -232,7 +231,7 @@
     border: 1px solid var(--border-color);
     background: var(--surface);
     box-shadow: var(--shadow-elevated);
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
   }
 
   .card-interactive {
@@ -240,7 +239,7 @@
     border: 1px solid var(--border-color);
     background: var(--surface);
     box-shadow: var(--shadow-elevated);
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
   }
 
   .card-interactive:hover {
@@ -303,7 +302,7 @@
     padding: 0.625rem 0.875rem;
     font-size: 0.875rem;
     color: var(--text-primary);
-    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
   .input-refined::placeholder {

@@ -76,7 +76,7 @@ export function Navbar() {
                     key={to}
                     to={to}
                     className={({ isActive }) =>
-                      `rounded-xl px-2.5 py-1.5 text-sm font-semibold transition ${
+                      `whitespace-nowrap rounded-xl px-2 py-1.5 text-[13px] font-semibold transition ${
                         isActive
                           ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70'
                           : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900'
@@ -90,7 +90,7 @@ export function Navbar() {
                   <NavLink
                     to="/admin"
                     className={({ isActive }) =>
-                      `inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-sm font-semibold transition ${
+                      `inline-flex whitespace-nowrap items-center gap-1 rounded-xl px-2 py-1.5 text-[13px] font-semibold transition ${
                         isActive
                           ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/70'
                           : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900'
@@ -103,15 +103,14 @@ export function Navbar() {
                 )}
               </nav>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={openCommandPalette}
-                  className="hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-500 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 md:inline-flex"
+                  className="hidden items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2 py-1.5 text-xs font-medium text-slate-500 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 md:inline-flex"
                   title="Quick search stocks, pages & themes (Ctrl+K)"
                 >
                   <Search className="h-3.5 w-3.5" />
-                  <span className="hidden xl:inline">Search</span>
                   <kbd className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-500">
                     ⌘K
                   </kbd>
@@ -119,7 +118,7 @@ export function Navbar() {
 
                 <span
                   title={wsConnected ? 'Live STOMP WebSocket connected' : 'Connecting to market feed'}
-                  className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold xl:inline-flex ${
+                  className={`hidden items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-1 text-[11px] font-semibold 2xl:inline-flex ${
                     wsConnected
                       ? 'border-emerald-200 bg-emerald-50/90 text-emerald-700'
                       : 'border-amber-200 bg-amber-50/90 text-amber-700'
@@ -150,11 +149,11 @@ export function Navbar() {
 
                 <Link
                   to="/profile"
-                  className="hidden items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 sm:inline-flex"
-                  title="Profile & Settings"
+                  className="hidden items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50/60 hover:text-indigo-700 sm:inline-flex"
+                  title={`Profile & Appearance (${user.fullName})`}
                 >
                   <User className="h-4 w-4 text-indigo-500" />
-                  <span className="max-w-[96px] truncate">{user.fullName}</span>
+                  <span className="hidden max-w-[82px] truncate xl:inline">{user.fullName}</span>
                 </Link>
 
                 <button
