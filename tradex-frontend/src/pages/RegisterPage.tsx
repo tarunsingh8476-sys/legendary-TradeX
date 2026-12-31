@@ -161,7 +161,7 @@ export function RegisterPage() {
               <Sparkles className="h-3 w-3 text-amber-300" />
               Paper Trading Account
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 font-mono text-xs font-bold text-indigo-950">
+            <span className="keep-white inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 font-mono text-xs font-bold text-slate-900">
               ₹1,00,000 Virtual Cash
             </span>
           </div>

@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="indigo">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TradeX — Simulated Stock Paper-Trading Platform</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('tradex_theme');
+          var valid = ['indigo', 'emerald', 'sunset', 'midnight', 'obsidian'];
+          if (t && valid.indexOf(t) !== -1) {
+            document.documentElement.setAttribute('data-theme', t);
+            if (t === 'midnight' || t === 'obsidian') {
+              document.documentElement.classList.add('dark');
+              document.documentElement.style.colorScheme = 'dark';
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,7 +26,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

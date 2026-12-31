@@ -76,7 +76,7 @@ export function OrdersPage() {
           </div>
           <Link
             to="/market"
-            className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+            className="hero-cta-primary px-4 py-2.5 text-xs"
           >
             Place New Order
           </Link>

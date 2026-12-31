@@ -105,7 +105,7 @@ export function MarketPage() {
           <button
             onClick={handleSimulateTick}
             disabled={simulating}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50 disabled:opacity-60"
+            className="hero-cta-primary px-4 py-2.5 text-xs disabled:opacity-60"
           >
             <Zap className="h-4 w-4 text-amber-500" />
             {simulating ? 'Simulating Tick...' : 'Trigger Market Tick'}
@@ -123,7 +123,7 @@ export function MarketPage() {
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="Search symbol or company (e.g. TCS)"
+              placeholder="Search symbol or company (e.g. RELIANCE)"
               className="input-refined pl-9"
             />
           </div>

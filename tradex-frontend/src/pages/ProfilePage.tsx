@@ -1,10 +1,12 @@
-import { CheckCircle2, KeyRound, Mail, Shield, User as UserIcon } from 'lucide-react';
+import { Check, CheckCircle2, KeyRound, Mail, Moon, Palette, Shield, Sun, User as UserIcon } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { formatDateTime } from '../utils/format';
 
 export function ProfilePage() {
   const { user, logout } = useAuth();
+  const { themeId, themes, setTheme } = useTheme();
 
   return (
     <div className="min-h-screen">
@@ -12,9 +14,9 @@ export function ProfilePage() {
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="hero-gradient mb-6 rounded-2xl p-6 text-white shadow-hero">
-          <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Security Settings</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight">Profile &amp; Appearance Settings</h1>
           <p className="mt-1 text-sm text-indigo-100/90">
-            Account details retrieved securely from Spring Security context (`/api/auth/me`).
+            Account details from Spring Security (`/api/auth/me`) and live terminal color themes.
           </p>
         </header>
 
@@ -77,6 +79,83 @@ export function ProfilePage() {
             </button>
           </div>
         </div>
+
+        {/* Appearance & Color Theme Studio */}
+        <section className="card-elevated mt-6 p-6">
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+                <Palette className="h-4 w-4" />
+              </span>
+              <div>
+                <h2 className="text-base font-bold text-slate-900">Terminal Color Theme</h2>
+                <p className="text-xs text-slate-500">
+                  Saved automatically in your browser — also switchable anytime via ⌘K / Ctrl+K.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {themes.map((item) => {
+              const active = item.id === themeId;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTheme(item.id)}
+                  className={`group relative flex flex-col rounded-2xl border p-3.5 text-left transition ${
+                    active
+                      ? 'border-indigo-200 bg-indigo-50 ring-2 ring-indigo-200/70'
+                      : 'border-slate-200 bg-slate-50/70 hover:border-indigo-200'
+                  }`}
+                >
+                  {/* Mini Terminal Preview Bar */}
+                  <div
+                    className="mb-3 h-14 w-full overflow-hidden rounded-xl border border-black/10 p-2"
+                    style={{ backgroundColor: item.swatches[0] }}
+                  >
+                    <div
+                      className="h-4 w-full rounded-md"
+                      style={{
+                        background: `linear-gradient(135deg, ${item.swatches[1]}, ${item.swatches[2]})`,
+                      }}
+                    />
+                    <div className="mt-2 flex gap-1.5">
+                      <span
+                        className="h-2.5 w-10 rounded-full opacity-80"
+                        style={{ backgroundColor: item.swatches[1] }}
+                      />
+                      <span
+                        className="h-2.5 w-6 rounded-full opacity-50"
+                        style={{ backgroundColor: item.swatches[2] }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-bold text-slate-900">{item.name}</p>
+                      <p className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                        {item.mode === 'dark' ? (
+                          <Moon className="h-3 w-3" />
+                        ) : (
+                          <Sun className="h-3 w-3" />
+                        )}
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    {active && (
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-white shadow-sm">
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
       </main>
     </div>
   );

@@ -32,7 +32,7 @@ export function NotificationsPage() {
             <button
               onClick={clearNotifications}
               disabled={notifications.length === 0}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3.5 py-2 text-xs font-bold text-rose-600 transition hover:bg-white disabled:opacity-50"
+              className="keep-white inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-rose-600 shadow-sm transition hover:bg-rose-50 disabled:opacity-50"
             >
               <Trash2 className="h-4 w-4" />
               Clear

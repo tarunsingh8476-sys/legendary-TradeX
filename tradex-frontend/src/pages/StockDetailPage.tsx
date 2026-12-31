@@ -15,6 +15,7 @@ import { marketApi, watchlistApi } from '../api/services';
 import { Navbar } from '../components/Navbar';
 import { OrderTicket } from '../components/OrderTicket';
 import { useMarket } from '../context/MarketContext';
+import { useTheme } from '../context/ThemeContext';
 import type { Stock, WatchlistSummary } from '../types/api';
 import { formatDateTime, formatINR, formatPercent, pnlColorClass } from '../utils/format';
 
@@ -23,6 +24,7 @@ export function StockDetailPage() {
   const upperSymbol = symbol.toUpperCase();
 
   const { stocksMap, priceHistory, notify } = useMarket();
+  const { theme } = useTheme();
   const [fetchedStock, setFetchedStock] = useState<Stock | null>(null);
   const [watchlists, setWatchlists] = useState<WatchlistSummary[]>([]);
   const [selectedWlId, setSelectedWlId] = useState<number | ''>('');
@@ -141,14 +143,23 @@ export function StockDetailPage() {
                           />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                      <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#64748b' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={theme.chartGrid} />
+                      <XAxis dataKey="time" tick={{ fontSize: 11, fill: theme.chartText }} />
                       <YAxis
                         domain={['auto', 'auto']}
-                        tick={{ fontSize: 11, fill: '#64748b' }}
+                        tick={{ fontSize: 11, fill: theme.chartText }}
                         tickFormatter={(v) => `₹${v}`}
                       />
-                      <Tooltip formatter={(val) => [formatINR(Number(val ?? 0)), 'Price']} />
+                      <Tooltip
+                        formatter={(val) => [formatINR(Number(val ?? 0)), 'Price']}
+                        contentStyle={{
+                          backgroundColor: theme.tooltipBg,
+                          borderColor: theme.tooltipBorder,
+                          color: theme.tooltipText,
+                          borderRadius: '0.75rem',
+                          fontSize: '12px',
+                        }}
+                      />
                       <Area
                         type="monotone"
                         dataKey="price"

@@ -16,12 +16,13 @@ import {
 } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const PREVIEW_STOCKS = [
   { symbol: 'RELIANCE', name: 'Reliance Industries', price: '₹2,948.50', change: '+1.84%', positive: true },
-  { symbol: 'TCS', name: 'Tata Consultancy', price: '₹4,112.20', change: '+1.26%', positive: true },
+  { symbol: 'ITC', name: 'ITC Limited', price: '₹542.80', change: '+2.14%', positive: true },
   { symbol: 'HDFCBANK', name: 'HDFC Bank Ltd', price: '₹1,684.75', change: '-0.42%', positive: false },
-  { symbol: 'INFY', name: 'Infosys Limited', price: '₹1,842.40', change: '+2.15%', positive: true },
+  { symbol: 'INFY', name: 'Infosys Limited', price: '₹1,842.40', change: '+1.95%', positive: true },
 ];
 
 const ARCHITECTURE_PILLS = [
@@ -35,6 +36,7 @@ const ARCHITECTURE_PILLS = [
 
 export function LandingPage() {
   const { isAuthenticated } = useAuth();
+  const { themeId, themes, setTheme } = useTheme();
 
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
@@ -59,7 +61,7 @@ export function LandingPage() {
                   <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                   100% Simulated • Zero Real Money
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-950 shadow-sm">
+                <span className="keep-white inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-900 shadow-sm">
                   ₹1,00,000 Starter Cash
                 </span>
               </div>
@@ -80,7 +82,7 @@ export function LandingPage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-indigo-950 shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-indigo-50 sm:text-base"
+                  className="hero-cta-primary px-6 py-3.5 text-sm sm:text-base"
                 >
                   Open Free Account
                   <ArrowRight className="h-4 w-4" />
@@ -91,6 +93,36 @@ export function LandingPage() {
                 >
                   Sign In to Terminal
                 </Link>
+              </div>
+
+              {/* Interactive Live Color Theme Preview Bar */}
+              <div className="mt-6 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-white/75">
+                  Try Theme:
+                </span>
+                {themes.map((t) => {
+                  const active = t.id === themeId;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setTheme(t.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                        active
+                          ? 'keep-white bg-white text-slate-900 shadow-sm'
+                          : 'glass-pill text-white/90 hover:bg-white/20'
+                      }`}
+                    >
+                      <span
+                        className="h-2.5 w-2.5 rounded-full border border-black/20"
+                        style={{
+                          background: `linear-gradient(135deg, ${t.swatches[1]}, ${t.swatches[2]})`,
+                        }}
+                      />
+                      {t.name}
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-white/15 pt-6">

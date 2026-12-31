@@ -152,7 +152,7 @@ export function LoginPage() {
               <Sparkles className="h-3 w-3 text-amber-300" />
               TradeX Terminal
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-950">
+            <span className="keep-white inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-900">
               <Lock className="h-3 w-3 text-indigo-600" />
               JWT Secured
             </span>

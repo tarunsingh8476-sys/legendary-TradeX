@@ -6,11 +6,13 @@ import { extractErrorMessage } from '../api/client';
 import { portfolioApi } from '../api/services';
 import { Navbar } from '../components/Navbar';
 import { useMarket } from '../context/MarketContext';
+import { useTheme } from '../context/ThemeContext';
 import type { Holding, PortfolioSummary } from '../types/api';
 import { formatINR, formatPercent, pnlColorClass } from '../utils/format';
 
 export function PortfolioPage() {
   const { stocksMap, tradeRevision, openOrderModal } = useMarket();
+  const { theme } = useTheme();
 
   const [holdings, setHoldings] = useState<Holding[]>([]);
   const [summary, setSummary] = useState<PortfolioSummary | null>(null);
@@ -88,7 +90,7 @@ export function PortfolioPage() {
           </div>
           <Link
             to="/market"
-            className="rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-indigo-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+            className="hero-cta-primary px-4 py-2.5 text-xs"
           >
             Buy More Stocks
           </Link>
@@ -142,13 +144,22 @@ export function PortfolioPage() {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={liveHoldings}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="stockSymbol" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#475569' }} tickFormatter={(v) => `₹${v}`} />
-                  <Tooltip formatter={(val) => formatINR(Number(val ?? 0))} />
-                  <Legend />
-                  <Bar dataKey="investedValue" name="Invested" fill="#94a3b8" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="currentValue" name="Current Value" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={theme.chartGrid} />
+                  <XAxis dataKey="stockSymbol" tick={{ fontSize: 12, fill: theme.chartText }} />
+                  <YAxis tick={{ fontSize: 11, fill: theme.chartText }} tickFormatter={(v) => `₹${v}`} />
+                  <Tooltip
+                    formatter={(val) => formatINR(Number(val ?? 0))}
+                    contentStyle={{
+                      backgroundColor: theme.tooltipBg,
+                      borderColor: theme.tooltipBorder,
+                      color: theme.tooltipText,
+                      borderRadius: '0.75rem',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Legend wrapperStyle={{ color: theme.chartText, fontSize: '12px' }} />
+                  <Bar dataKey="investedValue" name="Invested" fill={theme.chartSecondary} radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="currentValue" name="Current Value" fill={theme.chartPrimary} radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -177,7 +188,7 @@ export function PortfolioPage() {
                     <td colSpan={8} className="px-4 py-12 text-center text-slate-500">
                       <Briefcase className="mx-auto mb-2 h-8 w-8 text-slate-300" />
                       You do not hold any stocks yet. Explore the{' '}
-                      <Link to="/market" className="font-semibold text-orange-600 hover:underline">
+                      <Link to="/market" className="font-semibold text-indigo-600 hover:underline">
                         Market
                       </Link>{' '}
                       to start trading!
